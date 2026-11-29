@@ -1,0 +1,17 @@
+{
+  "0": "json",
+  "1": "evaluate_baseline.py",
+  "2": "prompt_utils.py",
+  "3": "PRD: Workloop AI Service (`workloop-ai-service`, renamed from `todo-ai-service`)",
+  "4": "generate_sft_dataset.py",
+  "5": "test_workloop_ai_service.py",
+  "6": "chat_app.py",
+  "7": "MultiLoraRuntime",
+  "8": "run_phase5_hf_eval.py",
+  "9": "parse_tool_calls",
+  "10": "_stream_chat_sse",
+  "11": "Workloop AI Service (`workloop-ai-service`)",
+  "12": "parse_adapter_specs",
+  "13": "scripts/__init__.py",
+  "14": "server/__init__.py"
+}
