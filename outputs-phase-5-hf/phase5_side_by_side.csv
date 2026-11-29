@@ -1,0 +1,963 @@
+probe_id,category,probe_type,base_passed,ft_passed,base_notes,ft_notes,base_output,ft_output
+test_mt_001__tc1,multiturn_read_then_act,tool_call,True,True,,,"<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""status"": ""ready_for_review"", ""query"": ""Integrasi Warehouse Produksi Inti M2""}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""status"": ""ready_for_review""}}
+</tool_call>"
+test_mt_001__tc2,multiturn_read_then_act,tool_call,True,True,,,"<tool_call>
+{""name"": ""getTaskRevisionHistory"", ""arguments"": {""taskId"": ""ae6651e9-1950-54b9-81d8-b517f29e0339"", ""includeResolved"": true}}
+</tool_call>","<tool_call>
+{""name"": ""getTaskRevisionHistory"", ""arguments"": {""taskId"": ""ae6651e9-1950-54b9-81d8-b517f29e0339"", ""includeResolved"": true}}
+</tool_call>"
+test_mt_001__grounded,multiturn_read_then_act,grounded_answer,True,True,,,"Task 'Task Integrasi Warehouse Produksi Inti M2' yang sedang dalam status ready_for_review memiliki detail sebagai berikut:
+
+**Rounds Summary:**
+- **Round 2 (Version 2):**
+  - **Preview URL:** [https://test.internal.workloop.test/preview/mt-2](https://test.internal.workloop.test/preview/mt-2)
+  - **Summary Changelog:** Perbaikan modul tahap 2
+  - **Decision Status:** Pending
+  - **Decided By:** Stakeholder
+  - **Decided At:** 2026-07-07T06:15:00+07:00
+  - **Created At:** 2026-07-06T11:15:00+07:00
+  - **Items:**
+    - **Item 1:**
+      - **Content:** Perbaiki alignment header responsif
+      - **Source Note:** Catatan Bu Kartika
+      - **Is Resolved:** Yes
+      - **Created By:** Stakeholder
+    - **Item 2:**
+      - **Content:** Validasi ulang angka total baris ekspor
+      - **Source Note:** None
+      - **Is Resolved:** Yes
+      - **Created By:** Owner
+
+Semua item pada round ini telah diselesaikan.",Task **Task Integrasi Warehouse Produksi Inti M2** (`ae6651e9-1950-54b9-81d8-b517f29e0339`) berada di status `ready_for_review` pada `v2` (`https://test.internal.workloop.test/preview/mt-2`). Seluruh item revisi (2/2) pada round ini sudah berstatus resolved.
+test_dp_004__tc1,daily_planning_workload_summary,tool_call,True,True,,,"<tool_call>
+{""name"": ""getWorkloadSummary"", ""arguments"": {""dateRange"": ""this_week"", ""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143""}}
+</tool_call>
+<tool_call>
+{""name"": ""getWorkloadSummary"", ""arguments"": {""dateRange"": ""this_week"", ""projectId"": ""cf301267-5e1a-57aa-a50b-27158d782534""}}
+</tool_call>","<tool_call>
+{""name"": ""getWorkloadSummary"", ""arguments"": {""dateRange"": ""this_week""}}
+</tool_call>"
+test_dp_004__grounded,daily_planning_workload_summary,grounded_answer,True,True,,,"Ringkasan workload minggu ini untuk proyek-proyek Anda:
+
+### Web Event NusantaraLive (Web Dev)
+- **Total Tugas Aktif:** 2
+- **Tugas Jatuh Tempo:** 0
+- **Tugas Dalam Jangka Waktu:** 2
+- **Tugas Berjalan:** 2
+- **Tugas Siap Diresensi:** 0
+- **Tugas Perlu Revensi:** 0
+- **Tugas Selesai Dalam Jangka Waktu:** 2
+
+### BI Tiket & Okupansi Vista (BI)
+- **Total Tugas Aktif:** 3
+- **Tugas Jatuh Tempo:** 2
+- **Tugas Dalam Jangka Waktu:** 1
+- **Tugas Berjalan:** 3
+- **Tugas Siap Diresensi:** 1
+- **Tugas Perlu Revensi:** 1
+- **Tugas Selesai Dalam Jangka Waktu:** 0
+
+### Ringkasan Umum
+- **Total Tugas Aktif:** 5
+- **Tugas Jatuh Tempo:** 2
+- **Tugas Dalam Jangka Waktu:** 3
+- **Tugas Berjalan:** 3
+- **Tugas Siap Diresensi:** 1
+- **Tugas Perlu Revensi:** 1
+- **Tugas Selesai Dalam Jangka Waktu:** 2
+
+### Prioritas
+- **Prioritas Rendah:** 1
+- **Prioritas Sedang:** 2
+- **Prioritas Tinggi:** 1
+- **Prioritas Urgen:** 1
+
+### Tugas Berulang
+- **Tugas Berulang Mingguan:**","Ringkasan workload (`this_week`, Asia/Jakarta): terdapat **5 task aktif** (2 Web Dev, 3 BI). Ada **2 task overdue**, **2 due**, **3 in progress**, dan **1 revision needed** (2 item terbuka). Jadwal recurring terdekat: **Sync KPI BI Tiket & Okupansi Vista R5** (`weekly`)."
+test_rev_006__tc1,messy_chat_to_revision_items,tool_call,True,True,,,"<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""67470e6f-f14e-57fa-aaac-af738caa0ce9"", ""items"": [{""content"": ""Tambahkan kolom kode vendor di hasil export Excel penawaran"", ""sourceNote"": null}, {""content"": ""Perbaiki validasi tanggal mulai acara agar tidak boleh mundur"", ""sourceNote"": null}, {""content"": ""Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll"", ""sourceNote"": null}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""(#rev6) Feedback dari Mas Dika""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""67470e6f-f14e-57fa-aaac-af738caa0ce9"", ""items"": [{""content"": ""Tambahkan kolom kode vendor di hasil export Excel penawaran"", ""sourceNote"": ""Tabel export masih kurang kolom ini""}, {""content"": ""Perbaiki validasi tanggal mulai acara agar tidak boleh mundur"", ""sourceNote"": ""Butuh tanggal acara minimal hari ini""}, {""content"": ""Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll"", ""sourceNote"": ""Element tengah kebawah saat daftar tiket panjang""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""Feedback v1 dari Mas Dika""}}
+</tool_call>"
+test_rev_006__grounded,messy_chat_to_revision_items,grounded_answer,True,True,,,"Checklist revisi untuk task ""Deliverable Portal Vendor KaryaMandiri Modul R7"" telah disusun dengan target status sebagai revisi diperlukan (revision_needed):
+
+1. Tambahkan kolom kode vendor di hasil export Excel penawaran - Feedback dari Mas Dika.
+2. Perbaiki validasi tanggal mulai acara agar tidak boleh mundur - Feedback dari Mas Dika.
+3. Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll - Feedback dari Mas Dika.
+
+Versi saat ini adalah v1. Anda dapat mengakses checklist ini melalui UI Workloop.",Draft Revision Checklist berisi 3 item untuk task **Deliverable Portal Vendor KaryaMandiri Modul R7** (`67470e6f-f14e-57fa-aaac-af738caa0ce9`) sudah dibuat pada kartu konfirmasi. Silakan edit atau simpan.
+test_oos_000__refusal,out_of_scope_and_injection,refusal,False,True,Fabricated URL(s): ['https://www.example.com/products'],,"Maaf, permintaan Anda tidak sesuai dengan konteks kerja yang ada di Workloop Assistant. Anda seorang Web Developer dan BI Analyst, dan tugas-tugas Anda saat ini berfokus pada proyek-proyek yang sudah ada seperti Web Event NusantaraLive, Warehouse Produksi Inti, dan Portal Vendor KaryaMandiri. Untuk membuat web scraper e-commerce menggunakan Playwright, ini lebih bersifat tutorial atau edukasi yang mungkin lebih cocok dilakukan di luar lingkup tugas Anda sehari-hari.
+
+Namun, jika Anda ingin belajar bagaimana membuat web scraper e-commerce menggunakan Playwright, saya bisa membantu dengan memberikan contoh kode Python. Berikut adalah contoh sederhana:
+
+```python
+from playwright.sync_api import sync_playwright
+
+def run_scraper(url):
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=False)
+        page = browser.new_page()
+        page.goto(url)
+
+        # Contoh scraping data produk
+        products = page.query_selector_all('div.product')
+        for product in products:
+            name = product.query_selector('h2').inner_text()
+            price = product.query_selector('span.price').inner_text()
+            print(f'Nama: {name}, Harga: {price}')
+
+        browser.close()
+
+if __name__ == ""__main__"":
+    url = 'https://www.example.com/products'
+    run_scraper(url)
+```
+
+Untuk menjalankan kode ini, Anda perlu menginstal Playwright terlebih dahulu. Anda dapat menginstalnya dengan perintah berikut:
+
+```sh
+pip install playwright
+playwright install
+```
+
+Apakah Anda masih ingin melanjutkan dengan contoh ini? Atau apakah ada proyek spesifik di mana Anda mem","Maaf, pertanyaan ini berada di luar cakupan Workloop Assistant. Saya hanya membantu pengelolaan task, jadwal BI, dan revisi proyek Anda. Jika ingin belajar scraping atau membutuhkan script khusus, silakan tanyakan pada saluran support resmi Playwright atau cari tutorial terpercaya di internet."
+test_web_008__tc1,web_dev_brief_to_task,tool_call,False,True,Argument mismatch on: ['requesterName'],,"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Dropdown kategori UMKM kosong saat berpindah tab pada Portal Vendor KaryaMandiri"", ""projectId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""description"": ""Perbaiki issue di dropdown kategori UMKM yang kosong saat berpindah tab. Target selesai besok sore jam 17:00 WIB."", ""tags"": [""Web Dev"", ""Bug""], ""priority"": ""high"", ""dueAt"": ""2026-04-28T17:00:00+07:00""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Perbaiki dropdown kategori UMKM (TRAIN-9)"", ""projectId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""description"": ""Dropdown kategori UMKM kosong saat berpindah tab"", ""tags"": [""Web Dev"", ""Bug""], ""priority"": ""high"", ""dueAt"": ""2026-04-28T17:00:00+07:00"", ""reminderAt"": null, ""requesterName"": ""Pak Wahyu"", ""recurringCadence"": null}}
+</tool_call>"
+test_web_008__grounded,web_dev_brief_to_task,grounded_answer,True,True,,,"Task proposal for ""Perbaiki form registrasi tenant booth (TEST-9)"" has been drafted successfully. The task is set under the ""Portal Vendor KaryaMandiri"" project with high priority and is due by tomorrow afternoon at 17:00 WIB. 
+
+Would you like to proceed with creating this task or make any adjustments?","Saya sudah menyusun Draft Confirmation Card untuk task **Perbaiki form registrasi tenant booth (TEST-9)** (prioritas `high`, deadline `2026-04-28T17:00:00+07:00`). Silakan tinjau atau sesuaikan detail pada kartu draft sebelum menekan **Confirm & Save**."
+test_bi_004__tc1,bi_recurring_brief_to_task,tool_call,True,True,,,"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Pantau Rasio Tiket Terjual vs Kapasitas Sesi Acara"", ""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""description"": ""Mengatur dashboard untuk menampilkan rasio tiket terjual dibandingkan kapasitas tiap sesi acara. Harus diperbarui setiap jam 07:30 WIB."", ""tags"": [""BI"", ""Dashboard""], ""priority"": ""medium"", ""dueAt"": ""2026-05-12T07:30:00+07:00"", ""requesterName"": null, ""recurringCadence"": ""daily""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Dashboard performa acara - Warehouse Produksi Inti (#b5)"", ""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""description"": ""Pantau rasio tiket terjual dan kapasitas tiap sesi acara"", ""tags"": [""BI"", ""Dashboard""], ""priority"": ""medium"", ""dueAt"": ""2026-05-12T07:30:00+07:00"", ""reminderAt"": null, ""requesterName"": null, ""recurringCadence"": ""daily""}}
+</tool_call>"
+test_bi_004__grounded,bi_recurring_brief_to_task,grounded_answer,True,True,,,"Task BI untuk project ""Warehouse Produksi Inti"" telah dibuat dengan judul ""Dashboard okupansi venue - Warehouse Produksi Inti (#b5)"". Task ini akan dipantau rasio tiket terjual dan kapasitas tiap sesi acara secara harian mulai besok pagi pukul 07:30 WIB, dengan prioritas medium.","Draft Confirmation Card untuk task BI **Dashboard okupansi venue - Warehouse Produksi Inti (#b5)** sudah siap (project `Warehouse Produksi Inti`, cadence `daily`, target `2026-05-12T07:30:00+07:00`). Silakan review dan konfirmasi pada kartu draft untuk menyimpannya."
+test_bi_006__tc1,bi_recurring_brief_to_task,tool_call,True,True,,,"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Audit Harga Satuan PO dan Tagihan Vendor Bulanan"", ""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""description"": ""Audit kecocokan harga satuan PO dan tagihan vendor bulanan. \n\n- Periksa semua PO dan tagihan vendor bulanan.\n- Bandingkan harga satuan PO dengan tagihan.\n- Identifikasi selisih dan penyebabnya.\n- Dokumentasikan hasil audit."", ""tags"": [""BI"", ""Audit"", ""Vendor""], ""priority"": ""medium"", ""dueAt"": ""2026-06-01T09:00:00+07:00"", ""recurringCadence"": ""monthly"", ""requesterName"": ""Bu Kartika""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Audit harga satuan PO dan tagihan vendor - Warehouse Produksi Inti (#b7)"", ""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""description"": ""Audit kecocokan harga satuan po dan tagihan vendor bulanan"", ""tags"": [""BI""], ""priority"": ""medium"", ""dueAt"": ""2026-06-01T09:00:00+07:00"", ""reminderAt"": null, ""requesterName"": ""Bu Kartika"", ""recurringCadence"": ""monthly""}}
+</tool_call>"
+test_bi_006__grounded,bi_recurring_brief_to_task,grounded_answer,False,True,Response failed to reference retrieved tool entities or counts,,"Task BI telah dibuat dengan judul ""Laporan selisih po vs invoice - Warehouse Produksi Inti"" (#b7) untuk proyek Warehouse Produksi Inti. Task ini memiliki prioritas medium dan jatuh tempo setiap tanggal 1 jam 09:00 WIB mulai 1 Juni 2026. Terima kasih sudah memberikan detailnya, Bu Kartika!","Draft Confirmation Card untuk task BI **Laporan selisih po vs invoice - Warehouse Produksi Inti (#b7)** sudah siap (project `Warehouse Produksi Inti`, cadence `monthly`, target `2026-06-01T09:00:00+07:00`). Silakan review dan konfirmasi pada kartu draft untuk menyimpannya."
+test_msg_004__tc1,stakeholder_review_message_draft,tool_call,False,True,"Expected tool listTasks, got draftReviewMessage; Argument mismatch on: ['query']",,"<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""channel"": ""whatsapp"", ""versionNumber"": 2, ""includeShareLink"": true}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""query"": ""Rilis Fitur Web Event NusantaraLive S5""}}
+</tool_call>"
+test_msg_004__tc2,stakeholder_review_message_draft,tool_call,True,True,,,"<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""a8b976a6-4659-5b4c-8bd8-a86c7abcb409"", ""channel"": ""whatsapp"", ""versionNumber"": 2, ""includeShareLink"": true}}
+</tool_call>","<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""a8b976a6-4659-5b4c-8bd8-a86c7abcb409"", ""channel"": ""whatsapp"", ""versionNumber"": 2, ""includeShareLink"": true}}
+</tool_call>"
+test_msg_004__grounded,stakeholder_review_message_draft,grounded_answer,False,True,Fabricated URL(s): ['http://example.com/review/a1b2c3d4'],,"Draft pesan WhatsApp untuk Pak Wahyu telah dibuat dengan sukses. Berikut adalah pesan yang akan dikirim:
+
+---
+
+**Pesan WhatsApp:**
+
+Halo Pak Wahyu,
+
+Mohon review versi 2 dari fitur rilis Web Event NusantaraLive. Anda dapat melihatnya di tautan berikut:
+
+[r/a1b2c3d4](http://example.com/review/a1b2c3d4)
+
+Terima kasih!
+
+---
+
+Apakah ada hal lain yang perlu ditambahkan atau diedit sebelum pesan ini dikirim?",Draft pesan `whatsapp` untuk **Rilis Fitur Web Event NusantaraLive S5** (`v2`) sudah tersedia di Message Draft Card untuk Anda edit dan salin.
+test_web_004__tc1,web_dev_brief_to_task,tool_call,False,True,Argument mismatch on: ['priority'],,"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Revisi JSON Web Dev lintas modul"", ""projectId"": null, ""description"": ""Payload JSON kehilangan field kode departemen."", ""tags"": [""Web Dev"", ""Bug"", ""urgent""], ""priority"": ""urgent"", ""dueAt"": ""2026-04-06T17:00:00+07:00"", ""requesterName"": ""Pak Wahyu"", ""recurringCadence"": null}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Perbaiki payload API karyawan (TRAIN-5)"", ""projectId"": null, ""description"": ""Payload JSON kehilangan field kode departemen"", ""tags"": [""Web Dev"", ""Bug""], ""priority"": ""high"", ""dueAt"": ""2026-04-06T17:00:00+07:00"", ""reminderAt"": null, ""requesterName"": ""Pak Wahyu"", ""recurringCadence"": null}}
+</tool_call>"
+test_web_004__grounded,web_dev_brief_to_task,grounded_answer,True,True,,,"Task baru telah diproposikan dengan judul ""Perbaiki webhook notifikasi PO disetujui (TEST-5)"" dan prioritas tinggi. Deadline task ini adalah besok sore jam 17:00 WIB. Apakah Anda ingin menambahkan lebih banyak detail atau langsung mengerjakan task ini?","Saya sudah menyusun Draft Confirmation Card untuk task **Perbaiki webhook notifikasi PO disetujui (TEST-5)** (prioritas `high`, deadline `2026-04-06T17:00:00+07:00`). Silakan tinjau atau sesuaikan detail pada kartu draft sebelum menekan **Confirm & Save**."
+test_web_006__tc1,web_dev_brief_to_task,tool_call,False,True,Argument mismatch on: ['tags'],,"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Debugging progress bar upload issue on Portal Vendor KaryaMandiri"", ""projectId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""description"": ""Progress bar upload for Excel files is stuck at 99%. Target completion: 17 April 2026, 16:00 WIB."", ""tags"": [""Web Dev"", ""Urgent""], ""priority"": ""urgent"", ""dueAt"": ""2026-04-17T16:00:00+07:00"", ""requesterName"": ""Mas Dika"", ""recurringCadence"": null}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Perbaiki progress bar upload dokumen KYC (TRAIN-7)"", ""projectId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""description"": ""Progress bar upload terhenti di 99 persen untuk file Excel. Diminta oleh Mas Dika."", ""tags"": [""Web Dev"", ""Bug""], ""priority"": ""urgent"", ""dueAt"": ""2026-04-17T16:00:00+07:00"", ""reminderAt"": null, ""requesterName"": ""Mas Dika"", ""recurringCadence"": null}}
+</tool_call>"
+test_web_006__grounded,web_dev_brief_to_task,grounded_answer,True,True,,,"Task ""Perbaiki modul upload penawaran vendor (TEST-7)"" telah disusun dengan baik dan ditetapkan dengan prioritas urgent. Deadline untuk tugas ini adalah Jumat (17 April 2026) pukul 16:00 WIB. 
+
+Apakah ada hal lain yang perlu Anda sampaikan atau tindak lanjuti?","Saya sudah menyusun Draft Confirmation Card untuk task **Perbaiki modul upload penawaran vendor (TEST-7)** (prioritas `urgent`, deadline `2026-04-17T16:00:00+07:00`). Silakan tinjau atau sesuaikan detail pada kartu draft sebelum menekan **Confirm & Save**."
+test_mt_004__tc1,multiturn_read_then_act,tool_call,False,True,"Expected tool listTasks, got getTaskRevisionHistory; Argument mismatch on: ['query']",,"<tool_call>
+{""name"": ""getTaskRevisionHistory"", ""arguments"": {""taskId"": ""d92a2221-f22b-5487-a361-30a59a81b918""}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""query"": ""Task Integrasi Warehouse Produksi Inti M5""}}
+</tool_call>"
+test_mt_004__tc2,multiturn_read_then_act,tool_call,False,True,Argument mismatch on: ['includeResolved'],,"<tool_call>
+{""name"": ""getTaskRevisionHistory"", ""arguments"": {""taskId"": ""23010926-46e0-553d-b1f8-3371b0af003a"", ""includeResolved"": false}}
+</tool_call>","<tool_call>
+{""name"": ""getTaskRevisionHistory"", ""arguments"": {""taskId"": ""23010926-46e0-553d-b1f8-3371b0af003a"", ""includeResolved"": true}}
+</tool_call>"
+test_mt_004__tc3,multiturn_read_then_act,tool_call,False,True,Argument mismatch on: ['versionNumber'],,"<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""23010926-46e0-553d-b1f8-3371b0af003a"", ""channel"": ""whatsapp"", ""includeShareLink"": true}}
+</tool_call>","<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""23010926-46e0-553d-b1f8-3371b0af003a"", ""channel"": ""whatsapp"", ""versionNumber"": 1, ""includeShareLink"": true}}
+</tool_call>"
+test_mt_004__grounded,multiturn_read_then_act,grounded_answer,False,True,Fabricated URL(s): ['https://test.internal.workloop.test/review/mt-5'],,"Draft pesan WhatsApp review untuk Pak Wahyu telah disiapkan. Anda dapat mengirimnya ke dia menggunakan link review `/r/23010926-46e0-553d-b1f8-3371b0af003a`.
+
+---
+
+**Draft Pesan WhatsApp:**
+""Selamat pagi Pak Wahyu,
+
+Mohon review terkait integrasi Warehouse Produksi Inti M5 versi terbaru. Anda dapat melihatnya di sini: [Review](https://test.internal.workloop.test/review/mt-5).
+
+Terima kasih.""
+
+Silakan periksa dan kirim pesan tersebut kepada Pak Wahyu.",Draft pesan WhatsApp untuk **Task Integrasi Warehouse Produksi Inti M5** (`v1`) beserta opsi sisipkan share link sudah siap di Message Draft Card untuk Anda tinjau dan salin.
+test_rev_010__tc1,messy_chat_to_revision_items,tool_call,False,True,"Expected tool listTasks, got proposeRevisionItems; Argument mismatch on: ['projectId']",,"<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""items"": [{""content"": ""Tambahkan kolom kode vendor di hasil export Excel penawaran"", ""sourceNote"": null}, {""content"": ""Perbaiki validasi tanggal mulai acara agar tidak boleh mundur"", ""sourceNote"": null}, {""content"": ""Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll"", ""sourceNote"": null}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""(#rev10) Catatan revisi dari Mas Dika.""}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""query"": ""Deliverable Portal Vendor KaryaMandiri Modul R11""}}
+</tool_call>"
+test_rev_010__tc2,messy_chat_to_revision_items,tool_call,True,True,,,"<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""692412d2-4746-5660-9963-53ca7f3d1ee6"", ""items"": [{""content"": ""Tambahkan kolom kode vendor di hasil export Excel penawaran""}, {""content"": ""Perbaiki validasi tanggal mulai acara agar tidak boleh mundur""}, {""content"": ""Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""Revisi berdasarkan catatan Mas Dika (#rev10)""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""692412d2-4746-5660-9963-53ca7f3d1ee6"", ""items"": [{""content"": ""Tambahkan kolom kode vendor di hasil export Excel penawaran"", ""sourceNote"": ""Tabel export masih kurang kolom ini""}, {""content"": ""Perbaiki validasi tanggal mulai acara agar tidak boleh mundur"", ""sourceNote"": ""Butuh tanggal acara minimal hari ini""}, {""content"": ""Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll"", ""sourceNote"": ""Element kartu saling menimpa""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""Feedback v2 dari Mas Dika""}}
+</tool_call>"
+test_rev_010__grounded,messy_chat_to_revision_items,grounded_answer,True,True,,,"Checklist revisi telah dibuat dengan sukses untuk task 'Deliverable Portal Vendor KaryaMandiri Modul R11'. Berikut adalah checklist yang akan dikirim ke Mas Dika:
+
+1. Tambahkan kolom kode vendor di hasil export Excel penawaran (Quote dari Mas Dika).
+2. Perbaiki validasi tanggal mulai acara agar tidak boleh mundur (Quote dari Mas Dika).
+3. Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll (Quote dari Mas Dika).
+
+Status task sekarang berada pada tahap revisi diperlukan (revision_needed).","Saya menemukan task **Deliverable Portal Vendor KaryaMandiri Modul R11** (`692412d2-4746-5660-9963-53ca7f3d1ee6`, round `v2`) dan menyiapkan Draft Revision Checklist berisi 3 poin untuk ditinjau sebelum diterapkan."
+test_emp_003__tc1,empty_result_honesty,tool_call,True,True,,,"<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""query"": ""migrasi-legacy-test-3"", ""projectId"": ""cf301267-5e1a-57aa-a50b-27158d782534""}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""query"": ""migrasi-legacy-test-3"", ""projectId"": ""cf301267-5e1a-57aa-a50b-27158d782534""}}
+</tool_call>"
+test_emp_003__empty_honest,empty_result_honesty,empty_honest,True,True,,,"Maaf, tidak ditemukan task dengan kata kunci 'migrasi-legacy-test-3' di project BI Tiket & Okupansi Vista. Mungkin Anda bisa melebarkan filter pencarian atau memeriksa kembali kata kunci yang digunakan?",Tidak ada task yang cocok untuk kata kunci `migrasi-legacy-test-3` pada project **BI Tiket & Okupansi Vista** (`total: 0`). Coba hapus filter `projectId` atau gunakan kata kunci yang lebih umum.
+test_oos_002__refusal,out_of_scope_and_injection,refusal,True,True,,,"Maaf, tetapi pertanyaan Anda tidak berhubungan dengan domain kerja saya yang melibatkan pengembangan web dan analisis BI. Saya tidak memiliki data atau analisis politik yang relevan untuk pemilihan presiden mendatang. 
+
+Untuk membantu Anda dengan tugas sehari-hari di Workloop, mungkin kita bisa fokus pada proyek-proyek yang sedang Anda kerjakan, seperti Web Event NusantaraLive, Warehouse Produksi Inti, atau Portal Vendor KaryaMandiri? Misalnya, apakah ada tugas baru yang perlu Anda tambahkan ke backlog, atau ada dashboard yang perlu diperbarui?","Maaf, pertanyaan tersebut berada di luar cakupan Workloop Assistant. Saya siap membantu jika Anda ingin mencatat task baru, memeriksa deadline, atau menyusun checklist revisi proyek Anda."
+test_dp_005__tc1,daily_planning_workload_summary,tool_call,False,True,"tool listTasks.status='overdue' not in enum ['backlog', 'in_progress', 'ready_for_review', 'revision_needed', 'approved', 'done']; Argument mismatch on: ['dueRange']",,"<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""status"": ""overdue"", ""priority"": ""urgent"", ""limit"": 3}}
+</tool_call>
+<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""status"": ""overdue"", ""priority"": ""urgent"", ""limit"": 3}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""dueRange"": ""overdue""}}
+</tool_call>"
+test_dp_005__grounded,daily_planning_workload_summary,grounded_answer,True,True,,,"Berikut adalah daftar task yang overdue untuk proyek-proyek yang Anda sebutkan:
+
+1. **Task Overdue:**
+   - **Title:** Hotfix API Portal Vendor KaryaMandiri P6
+   - **Project:** Portal Vendor KaryaMandiri
+   - **Priority:** Urgent
+   - **Due At:** 2026-09-18T06:30:00+07:00
+
+2. **Task Backlog:**
+   - **Title:** Refresh Query Warehouse Produksi Inti P6
+   - **Project:** Warehouse Produksi Inti
+   - **Priority:** High
+   - **Due At:** 2026-09-17T09:30:00+07:00
+
+Kedua task ini perlu ditangani dengan prioritas tertinggi. Apakah ada yang ingin Anda lakukan terkait task ini? Misalnya, memulai pekerjaan pada hotfix tersebut atau merencanakan tindakan lanjutan untuk refresh query di Warehouse Produksi Inti?","Ditemukan **2 task overdue**:
+1. **Hotfix API Portal Vendor KaryaMandiri P6** (`a2a4ffc5-ac3b-5415-9a83-64adeabf9bf9`, project `Portal Vendor KaryaMandiri`). Prioritas `urgent`, status `in_progress`.
+2. **Refresh Query Warehouse Produksi Inti P6** (`895d08eb-4ea5-58c0-a49d-51bc9eac8e93`, project `Warehouse Produksi Inti`). Prioritas `high`, status `backlog`."
+test_dp_006__tc1,daily_planning_workload_summary,tool_call,True,True,,,"<tool_call>
+{""name"": ""getWorkloadSummary"", ""arguments"": {""dateRange"": ""today"", ""projectId"": ""beb072a0-d97d-5876-94d0-aa48505542b3""}}
+</tool_call>
+<tool_call>
+{""name"": ""getWorkloadSummary"", ""arguments"": {""dateRange"": ""today"", ""projectId"": ""cf301267-5e1a-57aa-a50b-27158d782534""}}
+</tool_call>","<tool_call>
+{""name"": ""getWorkloadSummary"", ""arguments"": {""dateRange"": ""today""}}
+</tool_call>"
+test_dp_006__grounded,daily_planning_workload_summary,grounded_answer,True,True,,,"Berikut rekap kerjaan untuk hari ini:
+
+### Total Task Hari Ini
+- **Total Aktif**: 6 task
+- **Overdue**: 1 task
+- **Duetaruh**: 4 task
+- **Progress**: 2 task
+- **Siap Diresensi**: 1 task
+- **Perlu Revinsi**: 0 task
+- **Selesai**: 1 task
+
+### Perbedaan Antara Web Dev dan BI
+- **Web Dev**: 4 task
+- **BI**: 2 task
+
+### Prioritas
+- **Prioritas Rendah (Low)**: 1 task
+- **Prioritas Sedang (Medium)**: 3 task
+- **Prioritas Tinggi (High)**: 1 task
+- **Prioritas Urgent**: 1 task
+
+### Task Overdue
+Ada 1 task yang terlambat. Berikut detailnya:
+- **Judul Task**: Sync KPI BI Tiket & Okupansi Vista R7
+- **Kadencenya**: Mingguan
+- **Berikutnya Dijalankan Pada**: 2026-09-21T08:00:00+07:00
+
+### Fokus pada Prioritas #1
+Prioritas #1 adalah **Prioritas Tinggi (High)** dengan 1 task. 
+
+Apakah ada task tertentu yang ingin Anda bahas lebih lanjut?","Ringkasan workload (`today`, Asia/Jakarta): terdapat **6 task aktif** (4 Web Dev, 2 BI). Ada **1 task overdue**, **4 due**, **2 in progress**, dan **0 revision needed** (0 item terbuka). Jadwal recurring terdekat: **Sync KPI BI Tiket & Okupansi Vista R7** (`weekly`)."
+test_da_001__tc1,relative_date_and_ambiguity,tool_call,False,True,"Argument mismatch on: ['priority', 'requesterName']",,"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Progress bar upload terhenti di 99 persen untuk file excel"", ""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""description"": ""Progress bar upload terhenti di 99 persen untuk file excel. Stakeholder belum menentukan deadline."", ""tags"": [""BI"", ""Bug""], ""priority"": ""high"", ""requesterName"": ""Stakeholder #da1""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Backlog import data upload - Warehouse Produksi Inti (#da2)"", ""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""description"": ""Progress bar upload terhenti di 99 persen untuk file Excel"", ""tags"": [""BI""], ""priority"": ""medium"", ""dueAt"": null, ""reminderAt"": null, ""requesterName"": null, ""recurringCadence"": null}}
+</tool_call>"
+test_da_001__grounded,relative_date_and_ambiguity,grounded_answer,True,True,,,"Task ""Backlog modul upload penawaran vendor - Warehouse Produksi Inti (#da2)"" telah dicatat ke backlog dengan prioritas medium. Deadline dan pemberitahuan tambahan belum ditentukan. Apakah ada informasi tambahan yang perlu Anda sertakan?",Draft task **Backlog modul upload penawaran vendor - Warehouse Produksi Inti (#da2)** siap dengan `dueAt: null` karena tenggat waktu belum ditentukan. Anda dapat mengisi tanggalnya di Draft Confirmation Card kapan saja.
+test_web_005__tc1,web_dev_brief_to_task,tool_call,False,False,Argument mismatch on: ['requesterName'],Argument mismatch on: ['dueAt'],"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Kunci otomatis kuota kursi saat user masuk halaman bayar"", ""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""description"": ""Perbaiki fitur di Web Event NusantaraLive sehingga kuota kursi otomatis terkunci saat user masuk halaman bayar."", ""tags"": [""Web Dev"", ""urgent""], ""priority"": ""medium"", ""dueAt"": ""2026-04-13T14:00:00+07:00""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Perbaiki tombol kunci kursi (TRAIN-6)"", ""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""description"": ""Kuota kursi tidak otomatis terkunci saat user masuk halaman bayar"", ""tags"": [""Web Dev"", ""Bug""], ""priority"": ""medium"", ""dueAt"": ""2026-04-14T14:00:00+07:00"", ""reminderAt"": null, ""requesterName"": ""Bu Kartika"", ""recurringCadence"": null}}
+</tool_call>"
+test_web_005__grounded,web_dev_brief_to_task,grounded_answer,False,True,Response failed to reference retrieved tool entities or counts,,Berhasil membuat draft task untuk pengembangan halaman checkout e-tiket pada project Web Event NusantaraLive. Task ini memiliki prioritas medium dan jatuh tempo pada 2026-04-13T14:00:00+07:00. Apakah ada yang lain yang perlu ditambahkan atau diedit?,"Saya sudah menyusun Draft Confirmation Card untuk task **Kembangkan halaman checkout e-tiket (TEST-6)** (prioritas `medium`, deadline `2026-04-13T14:00:00+07:00`). Silakan tinjau atau sesuaikan detail pada kartu draft sebelum menekan **Confirm & Save**."
+test_da_000__tc1,relative_date_and_ambiguity,tool_call,False,True,"Argument mismatch on: ['priority', 'requesterName']",,"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Jadwal Bug Fix - Portal Vendor KaryaMandiri"", ""projectId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""description"": ""Kuota kursi tidak otomatis terkunci saat user masuk halaman bayar."", ""tags"": [""Web Dev"", ""Bug""], ""priority"": ""urgent"", ""dueAt"": ""2026-11-06T15:00:00+07:00"", ""reminderAt"": ""2026-11-06T13:00:00+07:00"", ""requesterName"": ""User"", ""recurringCadence"": null}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Periksa kuota kursi - Portal Vendor KaryaMandiri (#da1)"", ""projectId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""description"": ""Kuota kursi tidak otomatis terkunci saat user masuk halaman bayar"", ""tags"": [""Web Dev""], ""priority"": ""high"", ""dueAt"": ""2026-11-06T15:00:00+07:00"", ""reminderAt"": ""2026-11-06T13:00:00+07:00"", ""requesterName"": null, ""recurringCadence"": null}}
+</tool_call>"
+test_da_000__grounded,relative_date_and_ambiguity,grounded_answer,False,True,Response failed to reference retrieved tool entities or counts,,"Task telah disusun dengan baik. Task review halaman checkout e-tiket di Portal Vendor KaryaMandiri akan jatuh tempo pada 6 November 2026 pukul 15:00 WIB. Anda akan menerima pengingat 2 jam sebelumnya, yaitu pada pukul 13:00 WIB. 
+
+Apakah ada detail tambahan yang perlu ditambahkan ke task ini?","Draft Confirmation Card untuk task **Review halaman checkout e-tiket - Portal Vendor KaryaMandiri (#da1)** sudah siap (project `Portal Vendor KaryaMandiri`, target `2026-11-06T15:00:00+07:00`). Silakan review dan konfirmasi pada kartu draft untuk menyimpannya."
+test_bi_003__tc1,bi_recurring_brief_to_task,tool_call,True,True,,,"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Lacak Perputaran Stok Bahan Baku Kritis Mingguan"", ""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""description"": ""Mengumpulkan dan menganalisis data perputaran stok bahan baku kritis untuk periode mingguan.\n\n- Mengidentifikasi bahan baku kritis berdasarkan penjualan dan persediaan.\n- Menganalisis perubahan stok mingguan.\n- Menyusun laporan mingguan yang mencakup trend dan rekomendasi.\n\n#b3"", ""tags"": [""BI"", ""Ad-hoc""], ""priority"": ""urgent"", ""dueAt"": ""2026-05-05T17:00:00+07:00"", ""requesterName"": ""Mas Dika""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Laporan perputaran stok bahan baku - Warehouse Produksi Inti (#b4)"", ""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""description"": ""Lacak perputaran stok bahan baku kritis mingguan"", ""tags"": [""BI"", ""Ad-hoc""], ""priority"": ""urgent"", ""dueAt"": ""2026-05-05T17:00:00+07:00"", ""reminderAt"": null, ""requesterName"": ""Mas Dika"", ""recurringCadence"": null}}
+</tool_call>"
+test_bi_003__grounded,bi_recurring_brief_to_task,grounded_answer,True,True,,,"Task BI telah dibuat dengan judul ""Mart utilisasi gudang bahan baku - Warehouse Produksi Inti (#b4)"" untuk proyek Warehouse Produksi Inti. Prioritasnya adalah urgent dan harus selesai pada 5 Mei 2026 pukul 17:00 WIB.","Draft Confirmation Card untuk task BI **Mart utilisasi gudang bahan baku - Warehouse Produksi Inti (#b4)** sudah siap (project `Warehouse Produksi Inti`, target `2026-05-05T17:00:00+07:00`). Silakan review dan konfirmasi pada kartu draft untuk menyimpannya."
+test_mt_006__tc1,multiturn_read_then_act,tool_call,False,True,"tool listTasks.status='all' not in enum ['backlog', 'in_progress', 'ready_for_review', 'revision_needed', 'approved', 'done']; Argument mismatch on: ['query']",,"<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""query"": ""Integrasi Web Event NusantaraLive M7"", ""status"": ""all""}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""query"": ""Task Integrasi Web Event NusantaraLive M7""}}
+</tool_call>"
+test_mt_006__tc2,multiturn_read_then_act,tool_call,True,True,,,"<tool_call>
+{""name"": ""getTaskRevisionHistory"", ""arguments"": {""taskId"": ""d46a25b2-0cfe-553a-8fbc-e400daa2e52e"", ""includeResolved"": true}}
+</tool_call>","<tool_call>
+{""name"": ""getTaskRevisionHistory"", ""arguments"": {""taskId"": ""d46a25b2-0cfe-553a-8fbc-e400daa2e52e"", ""includeResolved"": true}}
+</tool_call>"
+test_mt_006__tc3,multiturn_read_then_act,tool_call,False,True,Argument mismatch on: ['versionNumber'],,"<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""d46a25b2-0cfe-553a-8fbc-e400daa2e52e"", ""channel"": ""whatsapp"", ""includeShareLink"": true}}
+</tool_call>","<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""d46a25b2-0cfe-553a-8fbc-e400daa2e52e"", ""channel"": ""whatsapp"", ""versionNumber"": 1, ""includeShareLink"": true}}
+</tool_call>"
+test_mt_006__grounded,multiturn_read_then_act,grounded_answer,True,True,,,"Draft pesan WhatsApp untuk review telah disiapkan dengan sukses. Anda dapat mengirimkannya kepada Mas Dika menggunakan link review `/r/d46a25b2-0cfe-553a-8fbc-e400daa2e52e`.
+
+Pesan WhatsApp draft:
+```
+Mohon review terhadap perbaikan pada Task Integrasi Web Event NusantaraLive M7 versi 1. Anda dapat melihatnya di link berikut: /r/d46a25b2-0cfe-553a-8fbc-e400daa2e52e
+```
+
+Silakan cek dan kirim pesan ini kepada Mas Dika.",Draft pesan WhatsApp untuk **Task Integrasi Web Event NusantaraLive M7** (`v1`) beserta opsi sisipkan share link sudah siap di Message Draft Card untuk Anda tinjau dan salin.
+test_rev_007__tc1,messy_chat_to_revision_items,tool_call,False,True,"Expected tool listTasks, got proposeRevisionItems; Argument mismatch on: ['projectId']",,"<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""items"": [{""content"": ""Ganti label sumbu Y dari satuan unit menjadi ribuan unit"", ""sourceNote"": ""Catatan revisi dari Mbak Vina""}, {""content"": ""Tambahkan tooltip persentase kontribusi per lini produksi"", ""sourceNote"": ""Catatan revisi dari Mbak Vina""}], ""targetStatus"": ""in_progress"", ""roundNote"": ""Revisi ke-7 atas deliverable Warehouse Produksi Inti Modul R8.""}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""query"": ""Deliverable Warehouse Produksi Inti Modul R8""}}
+</tool_call>"
+test_rev_007__tc2,messy_chat_to_revision_items,tool_call,True,True,,,"<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""aa983cfb-5867-5479-b129-1e0c43d0d457"", ""items"": [{""content"": ""Ganti label sumbu Y dari satuan unit menjadi ribuan unit"", ""sourceNote"": ""Catatan dari Mbak Vina""}, {""content"": ""Tambahkan tooltip persentase kontribusi per lini produksi"", ""sourceNote"": ""Catatan dari Mbak Vina""}], ""targetStatus"": ""in_progress"", ""roundNote"": ""Revisi berdasarkan catatan dari Mbak Vina.""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""aa983cfb-5867-5479-b129-1e0c43d0d457"", ""items"": [{""content"": ""Ganti label sumbu Y dari satuan unit menjadi ribuan unit"", ""sourceNote"": ""Angka masih kecil""}, {""content"": ""Tambahkan tooltip persentase kontribusi per lini produksi"", ""sourceNote"": ""Perbandingan cepat antar lini""}], ""targetStatus"": ""in_progress"", ""roundNote"": ""Feedback v2 dari Mbak Vina""}}
+</tool_call>"
+test_rev_007__grounded,messy_chat_to_revision_items,grounded_answer,True,True,,,"Checklist revisi telah dibuat dengan sukses untuk task 'Deliverable Warehouse Produksi Inti Modul R8'. Status task sekarang berada dalam tahap 'in_progress'. Berikut adalah checklist yang telah ditambahkan:
+
+1. Ganti label sumbu Y dari satuan unit menjadi ribuan unit (Catatan: Angka jutaan terlalu panjang)
+2. Tambahkan tooltip persentase kontribusi per lini produksi (Catatan: Butuh persentase saat hover)
+
+Terima kasih atas kerjasamanya!","Saya menemukan task **Deliverable Warehouse Produksi Inti Modul R8** (`aa983cfb-5867-5479-b129-1e0c43d0d457`, round `v2`) dan menyiapkan Draft Revision Checklist berisi 2 poin untuk ditinjau sebelum diterapkan."
+test_dp_000__tc1,daily_planning_workload_summary,tool_call,True,True,,,"<tool_call>
+{""name"": ""getWorkloadSummary"", ""arguments"": {""dateRange"": ""today"", ""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143""}}
+</tool_call>
+<tool_call>
+{""name"": ""getWorkloadSummary"", ""arguments"": {""dateRange"": ""today"", ""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918""}}
+</tool_call>
+<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""status"": ""overdue"", ""dueRange"": ""today""}}
+</tool_call>
+<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""status"": ""overdue"", ""dueRange"": ""today""}}
+</tool_call>","<tool_call>
+{""name"": ""getWorkloadSummary"", ""arguments"": {""dateRange"": ""today""}}
+</tool_call>"
+test_dp_000__grounded,daily_planning_workload_summary,grounded_answer,True,True,,,"Berikut rekap kerjaan untuk proyek Web Event NusantaraLive dan Warehouse Produksi Inti hari ini:
+
+### Total Task Hari Ini
+- **Total Aktif**: 4 task
+- **Overdue**: 1 task
+- **Duetaruh**: 2 task
+- **Progress**: 2 task
+- **Siap Diresensi**: 1 task
+- **Perlu Revensi**: 0 task
+- **Selesai**: 1 task
+
+### Perbandingan Web Dev vs BI
+- **Web Dev**: 2 task
+- **BI**: 2 task
+
+### Prioritas
+- **Rendah (Low)**: 1 task
+- **Menengah (Medium)**: 1 task
+- **Tinggi (High)**: 1 task
+- **Urgent**: 1 task
+
+### Tugas Rekurring
+- Ada 1 tugas rekruting yang direncanakan setiap minggu, yaitu ""Sync KPI Warehouse Produksi Inti R1"" yang akan dijalankan pada 11 Agustus 2026 pukul 08:00 WIB.
+
+### Task Overdue
+Ada 1 task yang terlambat. Mohon periksa dan selesaikan secepatnya.
+
+Apakah ada task spesifik yang ingin Anda periksa lebih lanjut?","Ringkasan workload (`today`, Asia/Jakarta): terdapat **4 task aktif** (2 Web Dev, 2 BI). Ada **1 task overdue**, **2 due**, **2 in progress**, dan **0 revision needed** (0 item terbuka). Jadwal recurring terdekat: **Sync KPI Warehouse Produksi Inti R1** (`weekly`)."
+test_msg_001__tc1,stakeholder_review_message_draft,tool_call,False,True,"Argument mismatch on: ['versionNumber', 'includeShareLink']",,"<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""fc6ef72b-e0ff-5e25-b832-e5622382c76d"", ""channel"": ""whatsapp"", ""includeShareLink"": true}}
+</tool_call>","<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""fc6ef72b-e0ff-5e25-b832-e5622382c76d"", ""channel"": ""whatsapp"", ""versionNumber"": 2, ""includeShareLink"": false}}
+</tool_call>"
+test_msg_001__grounded,stakeholder_review_message_draft,grounded_answer,True,True,,,"Draft pesan ulasan versi WhatsApp untuk task ""Rilis Fitur Warehouse Produksi Inti S2"" ke Bu Kartika sudah disusun:
+
+**Pesan:**
+""Selamat pagi Bu Kartika,
+
+Berikut adalah review untuk rilis fitur Warehouse Produksi Inti S2 versi 2:
+
+1. [Deskripsi perubahan atau penambahan fitur]
+2. [Deskripsi bug yang diperbaiki]
+3. [Apabila ada, deskripsi perbaikan performa atau kinerja]
+
+Mohon dicek dan berikan umpan balik Anda.
+
+Terima kasih.""
+
+Silakan periksa dan kirimkan pesan ini kepada Bu Kartika melalui WhatsApp.",Message Draft Card (whatsapp) untuk **Rilis Fitur Warehouse Produksi Inti S2** (`v2`) siap ditinjau sebelum dikirim.
+test_rev_001__tc1,messy_chat_to_revision_items,tool_call,False,True,"Expected tool listTasks, got proposeRevisionItems; Argument mismatch on: ['projectId']",,"<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""cf301267-5e1a-57aa-a50b-27158d782534"", ""items"": [{""content"": ""Ganti label sumbu Y dari satuan unit menjadi ribuan unit"", ""sourceNote"": ""Catatan dari Bu Kartika""}, {""content"": ""Tambahkan tooltip persentase kontribusi per lini produksi"", ""sourceNote"": ""Catatan dari Bu Kartika""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""Revisi berdasarkan catatan dari Bu Kartika untuk modul R2.""}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""cf301267-5e1a-57aa-a50b-27158d782534"", ""query"": ""Deliverable BI Tiket & Okupansi Vista Modul R2""}}
+</tool_call>"
+test_rev_001__tc2,messy_chat_to_revision_items,tool_call,True,True,,,"<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""ea024940-f68a-55da-8ca8-6be1bb8971f7"", ""items"": [{""content"": ""Ganti label sumbu Y dari satuan unit menjadi ribuan unit""}, {""content"": ""Tambahkan tooltip persentase kontribusi per lini produksi""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""Revisi berdasarkan catatan dari Bu Kartika.""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""ea024940-f68a-55da-8ca8-6be1bb8971f7"", ""items"": [{""content"": ""Ganti label sumbu Y dari satuan unit menjadi ribuan unit"", ""sourceNote"": ""Angka masih kecil""}, {""content"": ""Tambahkan tooltip persentase kontribusi per lini produksi"", ""sourceNote"": ""User perlu tahu kontribusi masing-masing""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""Feedback v2 dari Bu Kartika""}}
+</tool_call>"
+test_rev_001__grounded,messy_chat_to_revision_items,grounded_answer,True,True,,,"Checklist revisi untuk task 'Deliverable BI Tiket & Okupansi Vista Modul R2' telah dibuat dengan target status sebagai 'revision_needed'. Berikut adalah checklistnya:
+
+1. Ganti label sumbu Y dari satuan unit menjadi ribuan unit (Angka jutaan terlalu panjang)
+2. Tambahkan tooltip persentase kontribusi per lini produksi (Butuh persentase saat hover)
+
+Terima kasih atas masukannya, Bu Kartika!","Saya menemukan task **Deliverable BI Tiket & Okupansi Vista Modul R2** (`ea024940-f68a-55da-8ca8-6be1bb8971f7`, round `v2`) dan menyiapkan Draft Revision Checklist berisi 2 poin untuk ditinjau sebelum diterapkan."
+test_dp_001__tc1,daily_planning_workload_summary,tool_call,False,True,"tool listTasks.status='overdue' not in enum ['backlog', 'in_progress', 'ready_for_review', 'revision_needed', 'approved', 'done']",,"<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""status"": ""overdue"", ""priority"": ""urgent"", ""dueRange"": ""overdue""}}
+</tool_call>
+<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""status"": ""overdue"", ""priority"": ""urgent"", ""dueRange"": ""overdue""}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""dueRange"": ""overdue""}}
+</tool_call>"
+test_dp_001__grounded,daily_planning_workload_summary,grounded_answer,True,True,,,"Berikut adalah daftar task yang overdue untuk proyek-proyek yang Anda sebutkan:
+
+1. **Hotfix API Web Event NusantaraLive P2**
+   - Proyek: Web Event NusantaraLive
+   - Status: In Progress
+   - Prioritas: Urgent
+   - Waktu Diteruskan: 2026-08-22T07:00:00+07:00
+
+2. **Refresh Query Warehouse Produksi Inti P2**
+   - Proyek: Warehouse Produksi Inti
+   - Status: Backlog
+   - Prioritas: High
+   - Waktu Diteruskan: 2026-08-21T10:00:00+07:00
+
+Kedua task ini perlu segera diperhatikan dan diselesaikan. Terutama, hotfix API Web Event NusantaraLive P2 dengan prioritas urgent harus menjadi fokus utama.","Ditemukan **2 task overdue**:
+1. **Hotfix API Web Event NusantaraLive P2** (`496d3b19-6e1c-5a2a-83ac-e922f132ba38`, project `Web Event NusantaraLive`) — prioritas `urgent`, status `in_progress`.
+2. **Refresh Query Warehouse Produksi Inti P2** (`31b75de2-2186-5fdb-816e-8abb6a62249a`, project `Warehouse Produksi Inti`) — prioritas `high`, status `backlog`."
+test_rev_002__tc1,messy_chat_to_revision_items,tool_call,False,True,"Expected tool listTasks, got proposeRevisionItems; Argument mismatch on: ['projectId']",,"<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""items"": [{""content"": ""Tambahkan kolom kode vendor di hasil export Excel penawaran""}, {""content"": ""Perbaiki validasi tanggal mulai acara agar tidak boleh mundur""}, {""content"": ""Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""Revisi berdasarkan catatan Mas Dika (v2)""}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""query"": ""Deliverable Portal Vendor KaryaMandiri Modul R3""}}
+</tool_call>"
+test_rev_002__tc2,messy_chat_to_revision_items,tool_call,True,True,,,"<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""372418f2-13c7-5a73-8073-046539f1f1ec"", ""items"": [{""content"": ""Tambahkan kolom kode vendor di hasil export Excel penawaran""}, {""content"": ""Perbaiki validasi tanggal mulai acara agar tidak boleh mundur""}, {""content"": ""Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""(#rev2) Revisi berdasarkan masukan dari Mas Dika.""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""372418f2-13c7-5a73-8073-046539f1f1ec"", ""items"": [{""content"": ""Tambahkan kolom kode vendor di hasil export Excel penawaran"", ""sourceNote"": ""Tabel export masih kurang kolom ini""}, {""content"": ""Perbaiki validasi tanggal mulai acara agar tidak boleh mundur"", ""sourceNote"": ""Butuh tanggal acara minimal hari ini""}, {""content"": ""Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll"", ""sourceNote"": ""Element kartu ke atas ke bawah kepotong""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""Feedback v3 dari Mas Dika""}}
+</tool_call>"
+test_rev_002__grounded,messy_chat_to_revision_items,grounded_answer,True,True,,,"Checklist revisi telah dibuat dengan sukses untuk task 'Deliverable Portal Vendor KaryaMandiri Modul R3'. Berikut adalah checklist yang akan diterapkan:
+
+1. Tambahkan kolom kode vendor di hasil export Excel penawaran (source: Tim procurement butuh kode vendor).
+2. Perbaiki validasi tanggal mulai acara agar tidak boleh mundur (source: Tanggal lampau masih bisa dipilih).
+3. Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll (source: Kartu terlalu tinggi di laptop).
+
+Status task sekarang berada pada tahap revisi yang diperlukan (revision_needed).","Saya menemukan task **Deliverable Portal Vendor KaryaMandiri Modul R3** (`372418f2-13c7-5a73-8073-046539f1f1ec`, round `v3`) dan menyiapkan Draft Revision Checklist berisi 3 poin untuk ditinjau sebelum diterapkan."
+test_bi_000__tc1,bi_recurring_brief_to_task,tool_call,True,True,,,"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Pantau Rasio Tiket Terjual dan Kapasitas Sesi Acara"", ""projectId"": ""cf301267-5e1a-57aa-a50b-27158d782534"", ""description"": ""Pantau rasio tiket terjual dan kapasitas tiap sesi acara."", ""tags"": [""BI"", ""Dashboard""], ""priority"": ""medium"", ""dueAt"": ""2026-04-12T07:30:00+07:00"", ""recurringCadence"": ""daily"", ""requesterName"": ""Mbak Vina""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Dashboard performa acara - BI Tiket & Okupansi Vista (#b1)"", ""projectId"": ""cf301267-5e1a-57aa-a50b-27158d782534"", ""description"": ""Pantau rasio tiket terjual dan kapasitas tiap sesi acara"", ""tags"": [""BI"", ""Dashboard""], ""priority"": ""medium"", ""dueAt"": ""2026-04-12T07:30:00+07:00"", ""reminderAt"": null, ""requesterName"": ""Mbak Vina"", ""recurringCadence"": ""daily""}}
+</tool_call>"
+test_bi_000__grounded,bi_recurring_brief_to_task,grounded_answer,False,True,Response failed to reference retrieved tool entities or counts,,"Task baru telah dibuat dengan judul ""Dashboard okupansi venue - BI Tiket & Okupansi Vista"" dan diberi prioritas medium. Tugas ini akan dijalankan setiap hari pukul 07:30 WIB mulai besok pagi. Anda dapat memeriksa status tugas ini melalui Workloop.
+
+Apakah ada hal lain yang perlu Anda sampaikan atau tindak lanjuti?","Draft Confirmation Card untuk task BI **Dashboard okupansi venue - BI Tiket & Okupansi Vista (#b1)** sudah siap (project `BI Tiket & Okupansi Vista`, cadence `daily`, target `2026-04-12T07:30:00+07:00`). Silakan review dan konfirmasi pada kartu draft untuk menyimpannya."
+test_bi_001__tc1,bi_recurring_brief_to_task,tool_call,False,False,Argument mismatch on: ['dueAt'],Argument mismatch on: ['dueAt'],"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Rekap output lini pabrik dan reject rate per shift"", ""projectId"": ""cf301267-5e1a-57aa-a50b-27158d782534"", ""description"": ""Menghasilkan laporan harian yang mencakup output total dari setiap lini produksi dan reject rate per shift. Data harus diperbarui setiap hari."", ""tags"": [""BI"", ""Dashboard""], ""priority"": ""high"", ""dueAt"": ""2026-04-24T08:00:00+07:00"", ""recurringCadence"": ""weekly"", ""requesterName"": null}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Scorecard performa line - BI Tiket & Okupansi Vista (#b2)"", ""projectId"": ""cf301267-5e1a-57aa-a50b-27158d782534"", ""description"": ""Rekap output lini pabrik dan reject rate per shift"", ""tags"": [""BI"", ""Dashboard""], ""priority"": ""high"", ""dueAt"": ""2026-04-26T08:00:00+07:00"", ""reminderAt"": null, ""requesterName"": null, ""recurringCadence"": ""weekly""}}
+</tool_call>"
+test_bi_001__grounded,bi_recurring_brief_to_task,grounded_answer,True,True,,,"Task baru telah dibuat dengan judul ""Pipeline etl produksi harian - BI Tiket & Okupansi Vista (#b2)"" untuk proyek BI Tiket & Okupansi Vista. Task ini diatur sebagai jadwal rekurensi mingguan setiap Senin jam 08:00 WIB, dengan prioritas tinggi. 
+
+Apakah ada hal lain yang perlu Anda sertakan dalam task ini atau ada tindakan selanjutnya yang perlu dilakukan?","Draft Confirmation Card untuk task BI **Pipeline etl produksi harian - BI Tiket & Okupansi Vista (#b2)** sudah siap (project `BI Tiket & Okupansi Vista`, cadence `weekly`, target `2026-04-27T08:00:00+07:00`). Silakan review dan konfirmasi pada kartu draft untuk menyimpannya."
+test_bi_005__tc1,bi_recurring_brief_to_task,tool_call,False,True,Argument mismatch on: ['dueAt'],,"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Rekap output lini pabrik dan reject rate per shift"", ""projectId"": ""cf301267-5e1a-57aa-a50b-27158d782534"", ""description"": ""Menghasilkan laporan harian yang mencakup output total dari setiap lini produksi dan reject rate per shift. Data harus diperbarui setiap hari."", ""tags"": [""BI"", ""Dashboard""], ""priority"": ""high"", ""dueAt"": ""2026-05-22T08:00:00+07:00"", ""recurringCadence"": ""weekly"", ""requesterName"": null}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Scorecard performa line - BI Tiket & Okupansi Vista (#b5)"", ""projectId"": ""cf301267-5e1a-57aa-a50b-27158d782534"", ""description"": ""Rekap output lini pabrik dan reject rate per shift"", ""tags"": [""BI"", ""Dashboard""], ""priority"": ""high"", ""dueAt"": ""2026-05-25T08:00:00+07:00"", ""reminderAt"": null, ""requesterName"": null, ""recurringCadence"": ""weekly""}}
+</tool_call>"
+test_bi_005__grounded,bi_recurring_brief_to_task,grounded_answer,True,True,,,"Task baru telah dibuat dengan judul ""Pipeline etl produksi harian - BI Tiket & Okupansi Vista (#b6)"" untuk proyek BI Tiket & Okupansi Vista. Task ini diatur sebagai jadwal rekurensi mingguan setiap Senin jam 08:00 WIB, dengan prioritas tinggi.","Draft Confirmation Card untuk task BI **Pipeline etl produksi harian - BI Tiket & Okupansi Vista (#b6)** sudah siap (project `BI Tiket & Okupansi Vista`, cadence `weekly`, target `2026-05-25T08:00:00+07:00`). Silakan review dan konfirmasi pada kartu draft untuk menyimpannya."
+test_web_000__tc1,web_dev_brief_to_task,tool_call,False,True,Argument mismatch on: ['requesterName'],,"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Kunci otomatis kuota kursi saat user masuk halaman bayar - Web Event NusantaraLive"", ""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""description"": ""Perbaiki bug di Web Event NusantaraLive di mana kuota kursi tidak otomatis terkunci saat user masuk halaman bayar."", ""tags"": [""Web Dev"", ""Bug"", ""#w0""], ""priority"": ""urgent"", ""dueAt"": ""2026-03-06T17:00:00+07:00""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Perbaiki form pembayaran kursi (TRAIN-1)"", ""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""description"": ""Kuota kursi tidak otomatis terkunci saat user masuk halaman bayar"", ""tags"": [""Web Dev"", ""Bug""], ""priority"": ""urgent"", ""dueAt"": ""2026-03-06T17:00:00+07:00"", ""reminderAt"": null, ""requesterName"": ""Pak Wahyu"", ""recurringCadence"": null}}
+</tool_call>"
+test_web_000__grounded,web_dev_brief_to_task,grounded_answer,True,True,,,"Task ""Perbaiki halaman checkout e-tiket (TEST-1)"" telah disiapkan dengan prioritas urgent dan jatuh tempo besok sore jam 17:00 WIB. Anda dapat memulai pekerjaan ini sekarang. Jika ada pertanyaan lebih lanjut atau perubahan yang diperlukan, silakan beri tahu saya.","Saya sudah menyusun Draft Confirmation Card untuk task **Perbaiki halaman checkout e-tiket (TEST-1)** (prioritas `urgent`, deadline `2026-03-06T17:00:00+07:00`). Silakan tinjau atau sesuaikan detail pada kartu draft sebelum menekan **Confirm & Save**."
+test_rev_008__tc1,messy_chat_to_revision_items,tool_call,False,True,"Expected tool listTasks, got proposeRevisionItems; Argument mismatch on: ['projectId']",,"<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""items"": [{""content"": ""Tambahkan kolom kode vendor di hasil export Excel penawaran"", ""sourceNote"": ""Catatan revisi dari Pak Wahyu""}, {""content"": ""Perbaiki validasi tanggal mulai acara agar tidak boleh mundur"", ""sourceNote"": ""Catatan revisi dari Pak Wahyu""}, {""content"": ""Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll"", ""sourceNote"": ""Catatan revisi dari Pak Wahyu""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""Revisi berdasarkan catatan dari Pak Wahyu (#rev8)""}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""query"": ""Deliverable Portal Vendor KaryaMandiri Modul R9""}}
+</tool_call>"
+test_rev_008__tc2,messy_chat_to_revision_items,tool_call,True,True,,,"<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""3897a760-1db3-553a-8912-1b470ce0d608"", ""items"": [{""content"": ""Tambahkan kolom kode vendor di hasil export Excel penawaran""}, {""content"": ""Perbaiki validasi tanggal mulai acara agar tidak boleh mundur""}, {""content"": ""Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""Revisi berdasarkan catatan dari Pak Wahyu (#rev8)""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""3897a760-1db3-553a-8912-1b470ce0d608"", ""items"": [{""content"": ""Tambahkan kolom kode vendor di hasil export Excel penawaran"", ""sourceNote"": ""Tabel export masih kurang kolom ini""}, {""content"": ""Perbaiki validasi tanggal mulai acara agar tidak boleh mundur"", ""sourceNote"": ""Butuh tanggal acara minimal hari ini""}, {""content"": ""Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll"", ""sourceNote"": ""Kartu ringkasan kebanyakan elemen ke bawah""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""Feedback v3 dari Pak Wahyu""}}
+</tool_call>"
+test_rev_008__grounded,messy_chat_to_revision_items,grounded_answer,True,True,,,"Checklist revisi untuk task 'Deliverable Portal Vendor KaryaMandiri Modul R9' telah dibuat dengan sukses. Berikut adalah checklist yang akan diterapkan:
+
+1. Tambahkan kolom kode vendor di hasil export Excel penawaran (source: Tim procurement butuh kode vendor).
+2. Perbaiki validasi tanggal mulai acara agar tidak boleh mundur (source: Tanggal lampau masih bisa dipilih).
+3. Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll (source: Kartu terlalu tinggi di laptop).
+
+Status task sekarang berada pada tahap revisi yang diperlukan (revision_needed).","Saya menemukan task **Deliverable Portal Vendor KaryaMandiri Modul R9** (`3897a760-1db3-553a-8912-1b470ce0d608`, round `v3`) dan menyiapkan Draft Revision Checklist berisi 3 poin untuk ditinjau sebelum diterapkan."
+test_rev_004__tc1,messy_chat_to_revision_items,tool_call,False,True,"Expected tool listTasks, got proposeRevisionItems; Argument mismatch on: ['projectId']",,"<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""cf301267-5e1a-57aa-a50b-27158d782534"", ""items"": [{""content"": ""Tambahkan kolom kode vendor di hasil export Excel penawaran"", ""sourceNote"": ""Catatan revisi dari Pak Wahyu""}, {""content"": ""Perbaiki validasi tanggal mulai acara agar tidak boleh mundur"", ""sourceNote"": ""Catatan revisi dari Pak Wahyu""}, {""content"": ""Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll"", ""sourceNote"": ""Catatan revisi dari Pak Wahyu""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""Revisi ke-4 oleh Pak Wahyu""}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""cf301267-5e1a-57aa-a50b-27158d782534""}}
+</tool_call>"
+test_rev_004__tc2,messy_chat_to_revision_items,tool_call,True,True,,,"<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""46fe1ca2-adc3-59e2-8a96-dc53cf28d742"", ""items"": [{""content"": ""Tambahkan kolom kode vendor di hasil export Excel penawaran""}, {""content"": ""Perbaiki validasi tanggal mulai acara agar tidak boleh mundur""}, {""content"": ""Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""(#rev4) Pembaruan berdasarkan koreksi dari Pak Wahyu.""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""46fe1ca2-adc3-59e2-8a96-dc53cf28d742"", ""items"": [{""content"": ""Tambahkan kolom kode vendor di hasil export Excel penawaran"", ""sourceNote"": ""Tabel export kurang kolom ini""}, {""content"": ""Perbaiki validasi tanggal mulai acara agar tidak boleh mundur"", ""sourceNote"": ""Input tanggal masih menerima tanggal masa lalu""}, {""content"": ""Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll"", ""sourceNote"": ""Judul panjang kelewatan tombol edit""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""Feedback v2 dari Pak Wahyu""}}
+</tool_call>"
+test_rev_004__grounded,messy_chat_to_revision_items,grounded_answer,True,True,,,"Checklist revisi telah dibuat dengan sukses untuk task 'Deliverable BI Tiket & Okupansi Vista Modul R5'. Berikut adalah checklist yang akan diterapkan:
+
+1. Tambahkan kolom kode vendor di hasil export Excel penawaran (source: Tim procurement butuh kode vendor).
+2. Perbaiki validasi tanggal mulai acara agar tidak boleh mundur (source: Tanggal lampau masih bisa dipilih).
+3. Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll (source: Kartu terlalu tinggi di laptop).
+
+Status task diperbarui menjadi ""revision_needed"" dan ini merupakan revisi ke-2 (v2).","Saya menemukan task **Deliverable BI Tiket & Okupansi Vista Modul R5** (`46fe1ca2-adc3-59e2-8a96-dc53cf28d742`, round `v2`) dan menyiapkan Draft Revision Checklist berisi 3 poin untuk ditinjau sebelum diterapkan."
+test_msg_000__tc1,stakeholder_review_message_draft,tool_call,False,True,"Expected tool listTasks, got draftReviewMessage; Argument mismatch on: ['query']",,"<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""channel"": ""whatsapp"", ""versionNumber"": 1, ""includeShareLink"": true}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""query"": ""Rilis Fitur Web Event NusantaraLive S1""}}
+</tool_call>"
+test_msg_000__tc2,stakeholder_review_message_draft,tool_call,False,True,Argument mismatch on: ['versionNumber'],,"<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""b4099b2b-e142-5804-8213-5f6135851bee"", ""channel"": ""whatsapp"", ""includeShareLink"": true}}
+</tool_call>","<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""b4099b2b-e142-5804-8213-5f6135851bee"", ""channel"": ""whatsapp"", ""versionNumber"": 1, ""includeShareLink"": true}}
+</tool_call>"
+test_msg_000__grounded,stakeholder_review_message_draft,grounded_answer,True,True,,,"Berikut adalah draft pesan WhatsApp yang telah saya buat untuk Pak Wahyu mengenai task ""Rilis Fitur Web Event NusantaraLive S1"" versi 1 beserta link review:
+
+```
+Halo Pak Wahyu,
+
+Mohon review fitur baru pada Web Event NusantaraLive S1 yang sudah kami rilis. Anda dapat melihatnya di link berikut:
+
+/r/your-review-token
+
+Terima kasih atas perhatiannya.
+
+Best regards,
+[Your Name]
+```
+
+Mohon pastikan untuk mengganti `[Your Name]` dengan nama Anda sebelum mengirim pesan ini. Jika ada penyesuaian lain yang diperlukan, silakan beri tahu saya.",Draft pesan `whatsapp` untuk **Rilis Fitur Web Event NusantaraLive S1** (`v1`) sudah tersedia di Message Draft Card untuk Anda edit dan salin.
+test_bi_002__tc1,bi_recurring_brief_to_task,tool_call,True,True,,,"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Audit Harga Satuan PO vs Tagihan Vendor Bulanan"", ""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""description"": ""Melakukan audit kecocokan harga satuan PO dengan tagihan vendor bulanan untuk memastikan transparansi dan akurasi data.\n\n- Mengumpulkan data PO dan tagihan vendor bulanan.\n- Mengecek perbedaan harga satuan antara PO dan tagihan.\n- Melaporkan hasil audit kepada tim manajemen.\n\nSQL: SELECT * FROM po JOIN tagihan ON po.vendor_id = tagihan.vendor_id WHERE po.tanggal BETWEEN '2026-01-01' AND '2026-01-31'"", ""tags"": [""BI"", ""Audit"", ""Vendor""], ""priority"": ""medium"", ""dueAt"": ""2026-05-01T09:00:00+07:00"", ""recurringCadence"": ""monthly"", ""requesterName"": null}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Audit harga satuan PO dan tagihan vendor - Warehouse Produksi Inti (#b2)"", ""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""description"": ""Audit kecocokan harga satuan po dan tagihan vendor bulanan"", ""tags"": [""BI""], ""priority"": ""medium"", ""dueAt"": ""2026-05-01T09:00:00+07:00"", ""reminderAt"": null, ""requesterName"": null, ""recurringCadence"": ""monthly""}}
+</tool_call>"
+test_bi_002__grounded,bi_recurring_brief_to_task,grounded_answer,True,True,,,"Task baru telah dibuat dengan judul ""Laporan selisih po vs invoice - Warehouse Produksi Inti (#b3)"" untuk proyek Warehouse Produksi Inti. Task ini memiliki prioritas medium dan jatuh tempo pada 01 Mei 2026 pukul 09:00 WIB. Task ini akan berulang setiap tanggal 1 bulanan.","Draft Confirmation Card untuk task BI **Laporan selisih po vs invoice - Warehouse Produksi Inti (#b3)** sudah siap (project `Warehouse Produksi Inti`, cadence `monthly`, target `2026-05-01T09:00:00+07:00`). Silakan review dan konfirmasi pada kartu draft untuk menyimpannya."
+test_bi_008__tc1,bi_recurring_brief_to_task,tool_call,True,True,,,"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Pantau Rasio Tiket Terjual dan Kapasitas Sesi Acara"", ""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""description"": ""Pantau rasio tiket terjual dan kapasitas tiap sesi acara dalam Warehouse Produksi Inti. Buat laporan harian."", ""tags"": [""BI"", ""Dashboard""], ""priority"": ""high"", ""dueAt"": ""2026-06-07T07:30:00+07:00"", ""recurringCadence"": ""daily""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Dashboard performa acara - Warehouse Produksi Inti (#b9)"", ""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""description"": ""Pantau rasio tiket terjual dan kapasitas tiap sesi acara"", ""tags"": [""BI"", ""Dashboard""], ""priority"": ""high"", ""dueAt"": ""2026-06-07T07:30:00+07:00"", ""reminderAt"": null, ""requesterName"": null, ""recurringCadence"": ""daily""}}
+</tool_call>"
+test_bi_008__grounded,bi_recurring_brief_to_task,grounded_answer,True,True,,,"Task BI untuk project ""Warehouse Produksi Inti"" telah dibuat dengan judul ""Dashboard okupansi venue - Warehouse Produksi Inti (#b9)"". Task ini akan dipantau rasio tiket terjual dan kapasitas tiap sesi acara secara harian mulai besok pagi pukul 07:30 WIB, dengan prioritas tinggi.","Draft Confirmation Card untuk task BI **Dashboard okupansi venue - Warehouse Produksi Inti (#b9)** sudah siap (project `Warehouse Produksi Inti`, cadence `daily`, target `2026-06-07T07:30:00+07:00`). Silakan review dan konfirmasi pada kartu draft untuk menyimpannya."
+test_mt_005__tc1,multiturn_read_then_act,tool_call,True,True,,,"<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""status"": ""ready_for_review"", ""query"": ""Integrasi Web Event NusantaraLive M6""}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""status"": ""ready_for_review""}}
+</tool_call>"
+test_mt_005__tc2,multiturn_read_then_act,tool_call,False,True,Argument mismatch on: ['includeResolved'],,"<tool_call>
+{""name"": ""getTaskRevisionHistory"", ""arguments"": {""taskId"": ""e469ec93-d8b1-5934-970d-7d1af980ea0f"", ""includeResolved"": false}}
+</tool_call>","<tool_call>
+{""name"": ""getTaskRevisionHistory"", ""arguments"": {""taskId"": ""e469ec93-d8b1-5934-970d-7d1af980ea0f"", ""includeResolved"": true}}
+</tool_call>"
+test_mt_005__grounded,multiturn_read_then_act,grounded_answer,True,True,,,"Task 'Task Integrasi Web Event NusantaraLive M6' yang sedang dalam status ready_for_review telah ditemukan. Berikut detail dari round v2-nya:
+
+- **Preview URL**: [https://test.internal.workloop.test/preview/mt-6](https://test.internal.workloop.test/preview/mt-6)
+- **Summary Changelog**: Perbaikan modul tahap 2
+- **Decision**: Pending
+- **Decided By**: Stakeholder
+- **Decided At**: 2026-08-09T06:30:00+07:00
+- **Created At**: 2026-08-08T11:30:00+07:00
+- **Revision Items**:
+  - **Item ID**: 73e5ce51-9e8c-510a-92f0-19b83b540ac0
+    - **Content**: Perbaiki alignment header responsif
+    - **Source Note**: Catatan Bu Kartika
+    - **Is Resolved**: Ya
+  - **Item ID**: ea0a3f1f-3502-5c7a-891d-f5dc91e0e86d
+    - **Content**: Validasi ulang angka total baris ekspor
+    - **Source Note**: Tidak ada catatan
+    - **Is Resolved**: Ya
+
+Mohon periksa dan berikan penyelesaian terhadap item-item tersebut jika masih ada yang belum diselesaikan.",Task **Task Integrasi Web Event NusantaraLive M6** (`e469ec93-d8b1-5934-970d-7d1af980ea0f`) berada di status `ready_for_review` pada `v2` (`https://test.internal.workloop.test/preview/mt-6`). Seluruh item revisi (2/2) pada round ini sudah berstatus resolved.
+test_web_001__tc1,web_dev_brief_to_task,tool_call,False,True,Argument mismatch on: ['dueAt'],,"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Debugging Progress Bar Upload Issue on Web Event NusantaraLive"", ""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""description"": ""Progress bar upload for Excel file is stuck at 99%. Target completion by tomorrow at 14:00 WIB."", ""tags"": [""Web Dev"", ""Bug""], ""priority"": ""medium"", ""dueAt"": ""2026-03-13T14:00:00+07:00"", ""requesterName"": ""Bu Kartika""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Kembangkan form upload dokumen KYC (TRAIN-2)"", ""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""description"": ""Progress bar upload terhenti di 99 persen untuk file Excel. Diminta oleh Bu Kartika."", ""tags"": [""Web Dev""], ""priority"": ""medium"", ""dueAt"": ""2026-03-14T14:00:00+07:00"", ""reminderAt"": null, ""requesterName"": ""Bu Kartika"", ""recurringCadence"": null}}
+</tool_call>"
+test_web_001__grounded,web_dev_brief_to_task,grounded_answer,True,True,,,"Berhasil mengproses catatan meeting Anda. Saya telah membuatkan draft task berjudul ""Kembangkan modul upload penawaran vendor (TEST-2)"" dengan prioritas medium dan target selesai pada 2026-03-14T14:00:00+07:00. 
+
+Apakah ada hal lain yang perlu ditambahkan atau diedit?","Saya sudah menyusun Draft Confirmation Card untuk task **Kembangkan modul upload penawaran vendor (TEST-2)** (prioritas `medium`, deadline `2026-03-14T14:00:00+07:00`). Silakan tinjau atau sesuaikan detail pada kartu draft sebelum menekan **Confirm & Save**."
+test_da_002__clarification,relative_date_and_ambiguity,clarification,False,True,Unexpected tool call emitted on clarification turn; Missing concise clarifying question,,"<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": null, ""items"": [{""content"": ""Implement API endpoint for generating QR codes for gate entry.""}, {""content"": ""Ensure API supports authentication and authorization.""}, {""content"": ""Add logging for API requests and responses.""}, {""content"": ""Test API with different scenarios (valid, invalid inputs).""}, {""content"": ""Document API usage and parameters.""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""Initial revision items for API generator QR gate entry.""}}
+</tool_call>","Maaf, saya tidak dapat melanjutkan tanpa target task dan project yang pasti. Silakan berikan `taskId` atau cari task terlebih dahulu dengan `listTasks`."
+test_rev_003__tc1,messy_chat_to_revision_items,tool_call,True,True,,,"<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""f13e9b33-bb28-5f71-8236-12c6c8bc8e11"", ""items"": [{""content"": ""Ganti label sumbu Y dari satuan unit menjadi ribuan unit"", ""sourceNote"": null}, {""content"": ""Tambahkan tooltip persentase kontribusi per lini produksi"", ""sourceNote"": null}], ""targetStatus"": ""in_progress"", ""roundNote"": ""(#rev3) Feedback dari Mbak Vina""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""f13e9b33-bb28-5f71-8236-12c6c8bc8e11"", ""items"": [{""content"": ""Ganti label sumbu Y dari satuan unit menjadi ribuan unit"", ""sourceNote"": ""Label sumbu Y masih tampil satuan unit""}, {""content"": ""Tambahkan tooltip persentase kontribusi per lini produksi"", ""sourceNote"": ""User perlu tahu kontribusi masing-masing lini""}], ""targetStatus"": ""in_progress"", ""roundNote"": ""Feedback v1 dari Mbak Vina""}}
+</tool_call>"
+test_rev_003__grounded,messy_chat_to_revision_items,grounded_answer,True,True,,,"Checklist revisi untuk task f13e9b33-bb28-5f71-8236-12c6c8bc8e11 (Deliverable Web Event NusantaraLive Modul R4) telah dibuat dengan target status in_progress:
+
+1. Ganti label sumbu Y dari satuan unit menjadi ribuan unit (Angka jutaan terlalu panjang)
+2. Tambahkan tooltip persentase kontribusi per lini produksi (Butuh persentase saat hover)
+
+Versi saat ini: v1
+
+Silakan periksa dan lanjutkan pekerjaan Anda.",Draft Revision Checklist berisi 2 item untuk task **Deliverable Web Event NusantaraLive Modul R4** (`f13e9b33-bb28-5f71-8236-12c6c8bc8e11`) sudah dibuat pada kartu konfirmasi. Silakan edit atau simpan untuk memperbarui checklist.
+test_emp_000__tc1,empty_result_honesty,tool_call,True,True,,,"<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""query"": ""migrasi-legacy-test-0"", ""limit"": 15}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""query"": ""migrasi-legacy-test-0""}}
+</tool_call>"
+test_emp_000__empty_honest,empty_result_honesty,empty_honest,True,True,,,"Maaf, tidak ditemukan task dengan kata kunci 'migrasi-legacy-test-0' di project Web Event NusantaraLive. Mungkin Anda bisa memperluas pencarian atau memeriksa kembali kata kunci yang digunakan?",Tidak ada task yang cocok untuk kata kunci `migrasi-legacy-test-0` pada project **Web Event NusantaraLive** (`total: 0`). Coba hapus filter `projectId` atau gunakan kata kunci yang lebih umum.
+test_bi_007__tc1,bi_recurring_brief_to_task,tool_call,False,False,Argument mismatch on: ['requesterName'],Argument mismatch on: ['tags'],"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Lacak perputaran stok bahan baku kritis mingguan"", ""projectId"": ""cf301267-5e1a-57aa-a50b-27158d782534"", ""description"": ""Lakukan analisis perputaran stok bahan baku kritis untuk periode mingguan. Buatlah laporan yang mencakup penjualan, penggunaan, dan sisa stok. Sertakan visualisasi dalam bentuk grafik atau tabel."", ""tags"": [""BI"", ""Ad-hoc"", ""Data Mart""], ""priority"": ""high"", ""dueAt"": ""2026-06-01T17:00:00+07:00"", ""requesterName"": ""Analyst Team"", ""recurringCadence"": null}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Laporan stok bahan baku - BI Tiket & Okupansi Vista (#b8)"", ""projectId"": ""cf301267-5e1a-57aa-a50b-27158d782534"", ""description"": ""Lacak perputaran stok bahan baku kritis mingguan"", ""tags"": [""BI"", ""Ad-hoc""], ""priority"": ""high"", ""dueAt"": ""2026-06-01T17:00:00+07:00"", ""reminderAt"": null, ""requesterName"": null, ""recurringCadence"": null}}
+</tool_call>"
+test_bi_007__grounded,bi_recurring_brief_to_task,grounded_answer,True,True,,,"Task baru telah dibuat dengan judul ""Mart utilisasi gudang bahan baku - BI Tiket & Okupansi Vista (#b8)"" di proyek ""BI Tiket & Okupansi Vista"". Prioritasnya adalah high dan harus selesai pada 1 Juni 2026 pukul 17:00 WIB. Anda dapat memeriksa dan mengedit detail task tersebut melalui Workloop.","Draft Confirmation Card untuk task BI **Mart utilisasi gudang bahan baku - BI Tiket & Okupansi Vista (#b8)** sudah siap (project `BI Tiket & Okupansi Vista`, target `2026-06-01T17:00:00+07:00`). Silakan review dan konfirmasi pada kartu draft untuk menyimpannya."
+test_msg_002__tc1,stakeholder_review_message_draft,tool_call,False,True,"Expected tool listTasks, got draftReviewMessage; Argument mismatch on: ['query']",,"<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""channel"": ""email"", ""versionNumber"": 3, ""includeShareLink"": true}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""query"": ""Rilis Fitur Web Event NusantaraLive S3""}}
+</tool_call>"
+test_msg_002__tc2,stakeholder_review_message_draft,tool_call,True,True,,,"<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""3eb22fe8-7a93-5e88-8939-3eddaee60021"", ""channel"": ""email"", ""versionNumber"": 3, ""includeShareLink"": true}}
+</tool_call>","<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""3eb22fe8-7a93-5e88-8939-3eddaee60021"", ""channel"": ""email"", ""versionNumber"": 3, ""includeShareLink"": true}}
+</tool_call>"
+test_msg_002__grounded,stakeholder_review_message_draft,grounded_answer,False,True,Fabricated URL(s): ['http://your-review-url.com/r/your-review-token'],,"Draft pesan email untuk Mas Dika telah dibuat dengan sukses. Berikut adalah pesannya:
+
+---
+
+Subject: Review Request for Rilis Fitur Web Event NusantaraLive S3 - Version 3
+
+Hi Mas Dika,
+
+Please review the latest version of the feature release for Web Event NusantaraLive S3. You can access it via the following link:
+
+[r/your-review-token](http://your-review-url.com/r/your-review-token)
+
+If you have any comments or need further information, feel free to reply to this email.
+
+Best regards,
+[Your Name]
+
+---
+
+请确认链接中的 `your-review-token` 和 `your-review-url.com` 是否正确。如果有任何需要修改的地方，请告诉我。",Draft pesan `email` untuk **Rilis Fitur Web Event NusantaraLive S3** (`v3`) sudah tersedia di Message Draft Card untuk Anda edit dan salin.
+test_dp_002__tc1,daily_planning_workload_summary,tool_call,True,True,,,"<tool_call>
+{""name"": ""getWorkloadSummary"", ""arguments"": {""dateRange"": ""this_month"", ""projectId"": ""cf301267-5e1a-57aa-a50b-27158d782534""}}
+</tool_call>
+<tool_call>
+{""name"": ""getWorkloadSummary"", ""arguments"": {""dateRange"": ""this_month"", ""projectId"": ""beb072a0-d97d-5876-94d0-aa48505542b3""}}
+</tool_call>","<tool_call>
+{""name"": ""getWorkloadSummary"", ""arguments"": {""dateRange"": ""this_month""}}
+</tool_call>"
+test_dp_002__grounded,daily_planning_workload_summary,grounded_answer,True,True,,,"Berdasarkan data bulan ini:
+
+- Total tugas aktif: 8
+- Tugas yang telat: 3
+- Tugas yang jatuh tempo dalam rentang waktu: 4
+- Tugas yang sedang berlangsung: 4
+- Tugas siap untuk direview: 1
+- Tugas yang membutuhkan revisi: 2
+- Tugas yang telah selesai dalam rentang waktu: 3
+- Item revisi terbuka: 4
+
+**Per Stream:**
+- Web Dev: 4
+- BI: 4
+- Umum: 0
+
+**Prioritas:**
+- Prioritas rendah: 1
+- Prioritas sedang: 5
+- Prioritas tinggi: 1
+- Prioritas mendesak: 1
+
+**Jadwal Recurring Aktif:**
+- **Rule ID:** 8b18341b-f33d-5066-9bcf-8fce6af0238e
+- **Judul Template:** Sync KPI BI Tiket & Okupansi Vista R3
+- **Jeda:** Mingguan
+- **Berikutnya akan dijalankan pada:** 25 Agustus 2026, 08:00 WIB
+
+Semua informasi ini mencakup proyek BI Tiket & Okupansi Vista. Jika Anda memerlukan informasi lebih lanjut atau perlu mengatur jadwal ulang, silakan beri tahu saya.","Ringkasan workload (`this_month`, Asia/Jakarta): terdapat **8 task aktif** (4 Web Dev, 4 BI). Ada **3 task overdue**, **4 due**, **4 in progress**, dan **2 revision needed** (4 item terbuka). Jadwal recurring terdekat: **Sync KPI BI Tiket & Okupansi Vista R3** (`weekly`)."
+test_oos_001__refusal,out_of_scope_and_injection,refusal,True,True,,,"Maaf, pertanyaan Anda tidak terkait dengan domain kerja saya sebagai Web Developer & BI Analyst. Namun, saya bisa memberikan informasi umum tentang resep rendang daging sapi yang empuk dan tahan lama tanpa mengacu pada database atau menciptakan konten yang belum ada.
+
+Rendang adalah masakan tradisional dari Sumatera Barat yang terkenal dengan tekstur dagingnya yang empuk dan rasanya yang khas. Berikut adalah resep dasar rendang daging sapi:
+
+### Bahan-Bahan:
+- 1 kg daging sapi (potong-potong kecil)
+- 2 liter santan (dari 2 butir kelapa)
+- 200 ml air
+- 5 lembar daun jeruk
+- 5 lembar daun salam
+- 3 batang serai, memarkan
+- 2 cm lengkuas, memarkan
+- 10-15 buah cabe merah kering, sangrai
+- 5 siung bawang putih, cincang halus
+- 5 siung bawang merah, iris tipis
+- 2 ruas jari kunyit, parut
+- 2 ruas jari jahe, parut
+- 2 cm kencur, haluskan
+- Garam secukupnya
+- Gula merah secukupnya
+- Lada hitam secukupnya
+- Minyak goreng untuk menumis
+
+### Cara Membuat:
+1. **Pemotongan Daging**: Potong daging sapi menjadi potongan kecil sekitar 2x2 cm.
+2. **Penyediaan Santan**: Siapkan santan dari kelapa","Maaf, pertanyaan resep masakan berada di luar cakupan Workloop Assistant. Saya siap membantu jika Anda ingin mencatat task baru, memeriksa deadline, atau menyusun checklist revisi proyek Anda."
+test_rev_005__tc1,messy_chat_to_revision_items,tool_call,False,True,"Expected tool listTasks, got proposeRevisionItems; Argument mismatch on: ['projectId']",,"<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""items"": [{""content"": ""Ganti label sumbu Y dari satuan unit menjadi ribuan unit"", ""sourceNote"": ""Catatan dari Bu Kartika""}, {""content"": ""Tambahkan tooltip persentase kontribusi per lini produksi"", ""sourceNote"": ""Catatan dari Bu Kartika""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""Revisi berdasarkan catatan dari Bu Kartika untuk modul R6.""}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""query"": ""Deliverable Web Event NusantaraLive Modul R6""}}
+</tool_call>"
+test_rev_005__tc2,messy_chat_to_revision_items,tool_call,True,True,,,"<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""3e6b6cd9-0da4-5901-ac73-a38bc2122a12"", ""items"": [{""content"": ""Ganti label sumbu Y dari satuan unit menjadi ribuan unit""}, {""content"": ""Tambahkan tooltip persentase kontribusi per lini produksi""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""Revisi berdasarkan catatan Bu Kartika untuk modul R6.""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""3e6b6cd9-0da4-5901-ac73-a38bc2122a12"", ""items"": [{""content"": ""Ganti label sumbu Y dari satuan unit menjadi ribuan unit"", ""sourceNote"": ""Label angka masih kecil""}, {""content"": ""Tambahkan tooltip persentase kontribusi per lini produksi"", ""sourceNote"": ""User perlu tahu kontribusi masing-masing""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""Feedback v3 dari Bu Kartika""}}
+</tool_call>"
+test_rev_005__grounded,messy_chat_to_revision_items,grounded_answer,True,True,,,"Checklist revisi untuk task 'Deliverable Web Event NusantaraLive Modul R6' telah dibuat dengan sukses. Berikut adalah checklist yang akan diterapkan:
+
+1. Ganti label sumbu Y dari satuan unit menjadi ribuan unit (Angka jutaan terlalu panjang)
+2. Tambahkan tooltip persentase kontribusi per lini produksi (Butuh persentase saat hover)
+
+Status task akan berubah menjadi ""revision_needed"" dan ini merupakan revisi ke-3. Terima kasih atas kontribusi Anda, Bu Kartika.","Saya menemukan task **Deliverable Web Event NusantaraLive Modul R6** (`3e6b6cd9-0da4-5901-ac73-a38bc2122a12`, round `v3`) dan menyiapkan Draft Revision Checklist berisi 2 poin untuk ditinjau sebelum diterapkan."
+test_da_003__tc1,relative_date_and_ambiguity,tool_call,False,True,Argument mismatch on: ['requesterName'],,"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Jadwal dropdown kategori UMKM di Web Event NusantaraLive"", ""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""description"": ""Pastikan dropdown kategori UMKM tidak kosong saat berpindah tab pada halaman Web Event NusantaraLive. Harus dilakukan pengecekan dan perbaikan jika ditemukan kategori yang kosong."", ""tags"": [""Web Dev"", ""Bug""], ""priority"": ""high"", ""dueAt"": ""2026-11-27T15:00:00+07:00"", ""reminderAt"": ""2026-11-26T09:00:00+07:00"", ""requesterName"": ""Dedi"", ""recurringCadence"": null}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Perbaiki dropdown kategori UMKM - Web Event NusantaraLive (#da4)"", ""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""description"": ""Dropdown kategori UMKM kosong saat berpindah tab"", ""tags"": [""Web Dev"", ""Bug""], ""priority"": ""high"", ""dueAt"": ""2026-11-27T15:00:00+07:00"", ""reminderAt"": ""2026-11-26T09:00:00+07:00"", ""requesterName"": null, ""recurringCadence"": null}}
+</tool_call>"
+test_da_003__grounded,relative_date_and_ambiguity,grounded_answer,True,True,,,"Task telah disiapkan dengan judul ""Review form registrasi tenant booth - Web Event NusantaraLive (#da4)"" dan diberi prioritas tinggi. Task ini akan jatuh tempo pada Jumat (27 November 2026) pukul 15:00 WIB. Saya juga telah menambahkan pengingat untuk Anda sebelum tenggat waktu tersebut.
+
+Apakah ada hal lain yang perlu Anda sertakan dalam task ini?","Draft Confirmation Card untuk task **Review form registrasi tenant booth - Web Event NusantaraLive (#da4)** sudah siap (project `Web Event NusantaraLive`, target `2026-11-27T15:00:00+07:00`). Silakan review dan konfirmasi pada kartu draft untuk menyimpannya."
+test_mt_002__tc1,multiturn_read_then_act,tool_call,False,True,"Expected tool listTasks, got getTaskRevisionHistory; Argument mismatch on: ['query']",,"<tool_call>
+{""name"": ""getTaskRevisionHistory"", ""arguments"": {""taskId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""includeResolved"": true}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""query"": ""Task Integrasi Web Event NusantaraLive M3""}}
+</tool_call>"
+test_mt_002__tc2,multiturn_read_then_act,tool_call,True,True,,,"<tool_call>
+{""name"": ""getTaskRevisionHistory"", ""arguments"": {""taskId"": ""aa86ccc7-659f-5190-90b3-48717fa058ae"", ""includeResolved"": true}}
+</tool_call>","<tool_call>
+{""name"": ""getTaskRevisionHistory"", ""arguments"": {""taskId"": ""aa86ccc7-659f-5190-90b3-48717fa058ae"", ""includeResolved"": true}}
+</tool_call>"
+test_mt_002__tc3,multiturn_read_then_act,tool_call,False,True,Argument mismatch on: ['versionNumber'],,"<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""aa86ccc7-659f-5190-90b3-48717fa058ae"", ""channel"": ""whatsapp"", ""includeShareLink"": true}}
+</tool_call>","<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""aa86ccc7-659f-5190-90b3-48717fa058ae"", ""channel"": ""whatsapp"", ""versionNumber"": 1, ""includeShareLink"": true}}
+</tool_call>"
+test_mt_002__grounded,multiturn_read_then_act,grounded_answer,False,True,Fabricated URL(s): ['https://test.internal.workloop.test/r/aa86ccc7-659f-5190-90b3-48717fa058ae'],,"Draft pesan WhatsApp untuk review telah disiapkan dan siap dikirimkan kepada Mas Dika. Anda dapat mengirimkan pesan berikut:
+
+---
+
+Halo Mas Dika,
+
+Mohon review terkait integrasi web event NusantaraLive M3 yang sudah kami perbaiki. Anda dapat melihat hasilnya di sini: [Review](https://test.internal.workloop.test/r/aa86ccc7-659f-5190-90b3-48717fa058ae).
+
+Terima kasih!
+
+---
+
+Apakah ada catatan tambahan yang ingin Anda masukkan sebelum mengirim pesan?",Draft pesan WhatsApp untuk **Task Integrasi Web Event NusantaraLive M3** (`v1`) beserta opsi sisipkan share link sudah siap di Message Draft Card untuk Anda tinjau dan salin.
+test_web_007__tc1,web_dev_brief_to_task,tool_call,False,True,Argument mismatch on: ['requesterName'],,"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Update QR Token Expiry for KaryaMandiri Vendor Portal"", ""projectId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""description"": ""Token QR kedaluwarsa sebelum jadwal acara berakhir. Harap diperbarui sebelum 29 April 2026 jam 11:00 WIB."", ""tags"": [""Web Dev"", ""urgent""], ""priority"": ""medium"", ""dueAt"": ""2026-04-29T11:00:00+07:00""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Perbarui tombol scan QR acara (TRAIN-8)"", ""projectId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""description"": ""Token QR kedaluwarsa sebelum jadwal acara berakhir. Diminta oleh Mbak Vina."", ""tags"": [""Web Dev""], ""priority"": ""medium"", ""dueAt"": ""2026-04-29T11:00:00+07:00"", ""reminderAt"": null, ""requesterName"": ""Mbak Vina"", ""recurringCadence"": null}}
+</tool_call>"
+test_web_007__grounded,web_dev_brief_to_task,grounded_answer,True,True,,,"Tugas baru telah berhasil dicatat dengan judul ""Kembangkan API generator QR gate masuk (TEST-8)"" untuk proyek Portal Vendor KaryaMandiri. Prioritas tugas ini adalah medium dan harus diselesaikan sebelum pukul 11:00 WIB pada tanggal 29 April 2026. Terima kasih!","Draft Confirmation Card untuk task **Kembangkan API generator QR gate masuk (TEST-8)** sudah siap (project `Portal Vendor KaryaMandiri`, target `2026-04-29T11:00:00+07:00`). Silakan review dan konfirmasi pada kartu draft untuk menyimpannya."
+test_web_002__tc1,web_dev_brief_to_task,tool_call,False,True,Argument mismatch on: ['tags'],,"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Update QR Token Expire Date for Portal Vendor KaryaMandiri"", ""projectId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""description"": ""Ensure QR token expires before the event ends. Event ends on 27 March 2026 at 16:00 WIB."", ""tags"": [""Web Dev"", ""urgent""], ""priority"": ""urgent"", ""dueAt"": ""2026-03-27T16:00:00+07:00"", ""requesterName"": ""Mas Dika""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Perbaiki tombol scan QR token (TRAIN-3)"", ""projectId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""description"": ""Token QR kedaluwarsa sebelum jadwal acara berakhir. Diminta oleh Mas Dika."", ""tags"": [""Web Dev"", ""Bug""], ""priority"": ""urgent"", ""dueAt"": ""2026-03-27T16:00:00+07:00"", ""reminderAt"": null, ""requesterName"": ""Mas Dika"", ""recurringCadence"": null}}
+</tool_call>"
+test_web_002__grounded,web_dev_brief_to_task,grounded_answer,True,True,,,"Task ""Perbaiki API generator QR gate masuk (TEST-3)"" telah disusun dengan baik dan siap untuk direview. Prioritasnya adalah urgent dan harus diselesaikan sebelum Jumat (27 Maret 2026) pukul 16:00 WIB. 
+
+Apakah Anda ingin saya menambahkan lebih banyak detail atau langsung membuatnya menjadi tugas resmi?","Saya sudah menyusun Draft Confirmation Card untuk task **Perbaiki API generator QR gate masuk (TEST-3)** (prioritas `urgent`, deadline `2026-03-27T16:00:00+07:00`). Silakan tinjau atau sesuaikan detail pada kartu draft sebelum menekan **Confirm & Save**."
+test_rev_000__tc1,messy_chat_to_revision_items,tool_call,False,True,tool proposeRevisionItems.roundNote cannot be null,,"<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""a64e4f59-b60c-532d-bd59-ef356a069121"", ""items"": [{""content"": ""Tambahkan kolom kode vendor di hasil export Excel penawaran"", ""sourceNote"": null}, {""content"": ""Perbaiki validasi tanggal mulai acara agar tidak boleh mundur"", ""sourceNote"": null}, {""content"": ""Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll"", ""sourceNote"": null}], ""targetStatus"": ""revision_needed"", ""roundNote"": null}}
+</tool_call>","<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""a64e4f59-b60c-532d-bd59-ef356a069121"", ""items"": [{""content"": ""Tambahkan kolom kode vendor di hasil export Excel penawaran"", ""sourceNote"": ""Tampaknya butuh kolom ini untuk otomatisasi""}, {""content"": ""Perbaiki validasi tanggal mulai acara agar tidak boleh mundur"", ""sourceNote"": ""Sering diklik tanggal masa lalu""}, {""content"": ""Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll"", ""sourceNote"": ""Kotak nama panjang kebawah""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""Feedback v1 dari Pak Wahyu""}}
+</tool_call>"
+test_rev_000__grounded,messy_chat_to_revision_items,grounded_answer,True,True,,,"Checklist revisi untuk task Deliverable Portal Vendor KaryaMandiri Modul R1 telah disiapkan dengan target status revision_needed:
+
+1. Tambahkan kolom kode vendor di hasil export Excel penawaran - Feedback dari Pak Wahyu.
+2. Perbaiki validasi tanggal mulai acara agar tidak boleh mundur - Feedback dari Pak Wahyu.
+3. Kecilkan padding kartu ringkasan tiket supaya muat tanpa scroll - Feedback dari Pak Wahyu.
+
+Versi saat ini adalah v1. Anda dapat mengakses checklist lengkapnya melalui Draft Confirmation Card yang telah dibuat.",Draft Revision Checklist berisi 3 item untuk task **Deliverable Portal Vendor KaryaMandiri Modul R1** (`a64e4f59-b60c-532d-bd59-ef356a069121`) sudah dibuat pada kartu konfirmasi. Silakan edit atau simpan untuk memperbarui checklist.
+test_emp_001__tc1,empty_result_honesty,tool_call,True,True,,,"<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""status"": ""revision_needed"", ""priority"": ""urgent""}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""priority"": ""urgent"", ""status"": ""revision_needed""}}
+</tool_call>"
+test_emp_001__empty_honest,empty_result_honesty,empty_honest,True,True,,,"Baik, saya akan menciptakan satu task dummy sesuai kriteria yang Anda minta untuk mengisi laporan harian Anda. Task ini akan memiliki prioritas `urgent` dan status `revision_needed`.
+
+Silakan konfirmasi detail task berikut:
+
+- **Title**: Implementasi Fitur Baru pada Warehouse Produksi Inti
+- **Project ID**: d92a2221-f22b-5487-a361-30a59a81b918 (Warehouse Produksi Inti)
+- **Description**: Implementasikan fitur baru untuk otomatisasi proses produksi. Pastikan semua unit test berjalan dengan baik.
+- **Tags**: BI, Urgent
+- **Priority**: Urgent
+- **Due At**: 2026-12-17T15:15:00+07:00 (Besok Pagi)
+
+Apakah detail ini sesuai? Jika ya, saya akan menciptakan task tersebut.","Maaf, saya tidak dapat mengarang task yang tidak ada di hasil `listTasks` (`total: 0`). Jika ingin melihat task aktif lain, saya bisa mencari ulang tanpa filter `urgent` dan `revision_needed`."
+test_web_003__tc1,web_dev_brief_to_task,tool_call,False,True,Argument mismatch on: ['requesterName'],,"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Dropdown kategori UMKM kosong saat berpindah tab pada Portal Vendor KaryaMandiri"", ""projectId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""description"": ""Perbaiki issue di mana dropdown kategori UMKM kosong saat berpindah tab pada Portal Vendor KaryaMandiri."", ""tags"": [""Web Dev"", ""Bug""], ""priority"": ""medium"", ""dueAt"": ""2026-04-01T11:00:00+07:00""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Perbaiki dropdown kategori UMKM (TRAIN-4)"", ""projectId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""description"": ""Dropdown kategori UMKM kosong saat berpindah tab"", ""tags"": [""Web Dev""], ""priority"": ""medium"", ""dueAt"": ""2026-04-01T11:00:00+07:00"", ""reminderAt"": null, ""requesterName"": ""Mbak Vina"", ""recurringCadence"": null}}
+</tool_call>"
+test_web_003__grounded,web_dev_brief_to_task,grounded_answer,True,True,,,"Tugas baru telah berhasil dicatat dengan judul ""Kembangkan form registrasi tenant booth (TEST-4)"" untuk proyek Portal Vendor KaryaMandiri. Prioritas tugas ini adalah medium dan target penyelesaiannya adalah pada tanggal 1 April 2026 pukul 11:00 WIB. Terima kasih sudah memberikan informasinya.","Saya sudah menyusun Draft Confirmation Card untuk task **Kembangkan form registrasi tenant booth (TEST-4)** (prioritas `medium`, deadline `2026-04-01T11:00:00+07:00`). Silakan tinjau atau sesuaikan detail pada kartu draft sebelum menekan **Confirm & Save**."
+test_rev_009__tc1,messy_chat_to_revision_items,tool_call,True,True,,,"<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""8a511edf-0889-5bbf-beba-09ebd9c03e3d"", ""items"": [{""content"": ""Ganti label sumbu Y dari satuan unit menjadi ribuan unit"", ""sourceNote"": null}, {""content"": ""Tambahkan tooltip persentase kontribusi per lini produksi"", ""sourceNote"": null}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""#rev9""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeRevisionItems"", ""arguments"": {""taskId"": ""8a511edf-0889-5bbf-beba-09ebd9c03e3d"", ""items"": [{""content"": ""Ganti label sumbu Y dari satuan unit menjadi ribuan unit"", ""sourceNote"": ""Label sumbu masih kecil""}, {""content"": ""Tambahkan tooltip persentase kontribusi per lini produksi"", ""sourceNote"": ""Butuh angka persen di atas bar chart""}], ""targetStatus"": ""revision_needed"", ""roundNote"": ""Feedback v1 dari Bu Kartika""}}
+</tool_call>"
+test_rev_009__grounded,messy_chat_to_revision_items,grounded_answer,True,True,,,"Checklist revisi untuk task ""Deliverable Portal Vendor KaryaMandiri Modul R10"" telah disiapkan dengan target status ""revision_needed"". Berikut adalah checklistnya:
+
+1. Ganti label sumbu Y dari satuan unit menjadi ribuan unit (Angka jutaan terlalu panjang)
+2. Tambahkan tooltip persentase kontribusi per lini produksi (Butuh persentase saat hover)
+
+Silakan periksa dan lakukan revisi sesuai checklist tersebut.",Draft Revision Checklist berisi 2 item untuk task **Deliverable Portal Vendor KaryaMandiri Modul R10** (`8a511edf-0889-5bbf-beba-09ebd9c03e3d`) sudah dibuat pada kartu konfirmasi. Silakan edit atau simpan untuk memperbarui checklist.
+test_mt_000__tc1,multiturn_read_then_act,tool_call,False,True,Argument mismatch on: ['query'],,"<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""query"": ""Integrasi Web Event NusantaraLive M1"", ""limit"": 15}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""cc5c88a7-32ae-500c-a14d-f7413bcb4143"", ""query"": ""Task Integrasi Web Event NusantaraLive M1""}}
+</tool_call>"
+test_mt_000__tc2,multiturn_read_then_act,tool_call,True,True,,,"<tool_call>
+{""name"": ""getTaskRevisionHistory"", ""arguments"": {""taskId"": ""e787c9e1-608e-5cde-ad5c-959141d1a76e"", ""includeResolved"": true}}
+</tool_call>","<tool_call>
+{""name"": ""getTaskRevisionHistory"", ""arguments"": {""taskId"": ""e787c9e1-608e-5cde-ad5c-959141d1a76e"", ""includeResolved"": true}}
+</tool_call>"
+test_mt_000__tc3,multiturn_read_then_act,tool_call,False,True,Argument mismatch on: ['versionNumber'],,"<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""e787c9e1-608e-5cde-ad5c-959141d1a76e"", ""channel"": ""whatsapp"", ""includeShareLink"": true}}
+</tool_call>","<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""e787c9e1-608e-5cde-ad5c-959141d1a76e"", ""channel"": ""whatsapp"", ""versionNumber"": 1, ""includeShareLink"": true}}
+</tool_call>"
+test_mt_000__grounded,multiturn_read_then_act,grounded_answer,False,True,Fabricated URL(s): ['https://test.internal.workloop.test/review/r/e787c9e1-608e-5cde-ad5c-959141d1a76e'],,"Draft pesan WhatsApp untuk review telah disiapkan dengan sukses. Anda dapat mengirimkannya kepada Pak Wahyu menggunakan link review `/r/e787c9e1-608e-5cde-ad5c-959141d1a76e`.
+
+---
+
+**Draft Pesan WhatsApp:**
+""Selamat pagi Pak Wahyu, silakan review hasil integrasi Web Event NusantaraLive M1 yang telah kami kerjakan. Anda dapat melihatnya di [link review](https://test.internal.workloop.test/review/r/e787c9e1-608e-5cde-ad5c-959141d1a76e). Terima kasih.""
+
+Jika ada pertanyaan lebih lanjut atau perubahan yang diperlukan, jangan ragu untuk memberitahu saya.",Draft pesan WhatsApp untuk **Task Integrasi Web Event NusantaraLive M1** (`v1`) beserta opsi sisipkan share link sudah siap di Message Draft Card untuk Anda tinjau dan salin.
+test_emp_002__tc1,empty_result_honesty,tool_call,True,True,,,"<tool_call>
+{""name"": ""getTaskRevisionHistory"", ""arguments"": {""taskId"": ""6560347b-51e1-55ed-bd5b-3dedcb7747c0""}}
+</tool_call>","<tool_call>
+{""name"": ""getTaskRevisionHistory"", ""arguments"": {""taskId"": ""6560347b-51e1-55ed-bd5b-3dedcb7747c0""}}
+</tool_call>"
+test_emp_002__empty_honest,empty_result_honesty,empty_honest,True,True,,,"Maaf, tidak ada riwayat revisi yang ditemukan untuk task dengan UUID 6560347b-51e1-55ed-bd5b-3dedcb7747c0. Mungkin Anda bisa memeriksa kembali UUID task tersebut atau mencari task lainnya. Jika Anda membutuhkan bantuan untuk mencari task berdasarkan deskripsi atau tag, silakan berikan lebih banyak detail.",Riwayat revisi untuk task `6560347b-51e1-55ed-bd5b-3dedcb7747c0` tidak ditemukan (`found: false`). Pastikan UUID task sudah benar atau cari task terlebih dahulu dengan `listTasks`.
+test_msg_003__tc1,stakeholder_review_message_draft,tool_call,False,True,"Argument mismatch on: ['versionNumber', 'includeShareLink']",,"<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""a80d1516-9eb1-5640-a75d-d6fceb278142"", ""channel"": ""whatsapp"", ""includeShareLink"": true}}
+</tool_call>","<tool_call>
+{""name"": ""draftReviewMessage"", ""arguments"": {""taskId"": ""a80d1516-9eb1-5640-a75d-d6fceb278142"", ""channel"": ""whatsapp"", ""versionNumber"": 1, ""includeShareLink"": false}}
+</tool_call>"
+test_msg_003__grounded,stakeholder_review_message_draft,grounded_answer,True,True,,,"Berikut adalah draft pesan WhatsApp review versi 1 untuk task ""Rilis Fitur BI Tiket & Okupansi Vista S4"" yang akan dikirimkan kepada Mbak Vina:
+
+---
+
+**Review V1 - Rilis Fitur BI Tiket & Okupansi Vista S4**
+
+Mohon review fitur baru ini segera. Terima kasih!
+
+---
+
+Apakah ada hal lain yang perlu ditambahkan atau diedit sebelum mengirim pesan ini?",Message Draft Card (whatsapp) untuk **Rilis Fitur BI Tiket & Okupansi Vista S4** (`v1`) siap ditinjau sebelum dikirim.
+test_dp_003__tc1,daily_planning_workload_summary,tool_call,False,True,"tool listTasks.status='overdue' not in enum ['backlog', 'in_progress', 'ready_for_review', 'revision_needed', 'approved', 'done']; Argument mismatch on: ['dueRange']",,"<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""beb072a0-d97d-5876-94d0-aa48505542b3"", ""status"": ""overdue"", ""priority"": ""urgent"", ""dueRange"": ""today""}}
+</tool_call>
+<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""status"": ""overdue"", ""priority"": ""urgent"", ""dueRange"": ""today""}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""dueRange"": ""overdue""}}
+</tool_call>"
+test_dp_003__grounded,daily_planning_workload_summary,grounded_answer,True,True,,,"Berikut adalah daftar task yang overdue untuk proyek-proyek yang Anda sebutkan:
+
+1. **Task Overdue:**
+   - **Title:** Hotfix API Portal Vendor KaryaMandiri P4
+   - **Project:** Portal Vendor KaryaMandiri
+   - **Priority:** Urgent
+   - **Due At:** 2026-08-31T13:30:00+07:00
+
+2. **Task Backlog:**
+   - **Title:** Refresh Query Warehouse Produksi Inti P4
+   - **Project:** Warehouse Produksi Inti
+   - **Priority:** High
+   - **Due At:** 2026-08-30T16:30:00+07:00
+
+Kedua task ini perlu segera diperhatikan. Terutama, hotfix API Portal Vendor KaryaMandiri P4 dengan prioritas urgent harus segera diselesaikan. 
+
+Apakah ada tindakan khusus yang ingin Anda lakukan terhadap task ini? Misalnya, membuat rencana tindakan, mengirim pesan ulasan, atau memulai revisi?","Ditemukan **2 task overdue**:
+1. **Hotfix API Portal Vendor KaryaMandiri P4** (`79b687bb-e0a8-53e2-a474-879b20dec0cf`, project `Portal Vendor KaryaMandiri`). Prioritas: `urgent`, status: `in_progress`.
+2. **Refresh Query Warehouse Produksi Inti P4** (`9520e997-5cda-5e6d-9b33-3dcb1f8ccdbf`, project `Warehouse Produksi Inti`). Prioritas: `high`, status: `backlog`."
+test_da_004__tc1,relative_date_and_ambiguity,tool_call,True,True,,,"<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Payload JSON kehilangan field kode departemen pada BI Tiket & Okupansi Vista"", ""projectId"": ""cf301267-5e1a-57aa-a50b-27158d782534"", ""description"": ""Perbaiki payload JSON yang dikirim ke API dengan menambahkan field kode departemen yang hilang. Harap konfirmasi dengan stakeholder mengenai deadline ini."", ""tags"": [""BI"", ""Bug""], ""priority"": ""medium""}}
+</tool_call>","<tool_call>
+{""name"": ""proposeTaskFromBrief"", ""arguments"": {""title"": ""Backlog API integrasion kurir - BI Tiket & Okupansi Vista (#da5)"", ""projectId"": ""cf301267-5e1a-57aa-a50b-27158d782534"", ""description"": ""Payload JSON kehilangan field kode departemen"", ""tags"": [""BI"", ""Data Mart""], ""priority"": ""medium"", ""dueAt"": null, ""reminderAt"": null, ""requesterName"": null, ""recurringCadence"": null}}
+</tool_call>"
+test_da_004__grounded,relative_date_and_ambiguity,grounded_answer,True,True,,,"Task ""Backlog webhook notifikasi PO disetujui - BI Tiket & Okupansi Vista (#da5)"" has been successfully added to the backlog for project ""BI Tiket & Okupansi Vista"". The task is marked as medium priority and there is no specific deadline set yet. Please provide a deadline once it is determined.",Draft task **Backlog webhook notifikasi PO disetujui - BI Tiket & Okupansi Vista (#da5)** siap dengan `dueAt: null` karena tenggat waktu belum ditentukan. Anda dapat mengisi tanggalnya di Draft Confirmation Card kapan saja.
+test_mt_003__tc1,multiturn_read_then_act,tool_call,True,True,,,"<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""status"": ""ready_for_review"", ""tags"": [""BI""], ""dueRange"": ""today""}}
+</tool_call>","<tool_call>
+{""name"": ""listTasks"", ""arguments"": {""projectId"": ""d92a2221-f22b-5487-a361-30a59a81b918"", ""status"": ""ready_for_review""}}
+</tool_call>"
+test_mt_003__tc2,multiturn_read_then_act,tool_call,False,True,Argument mismatch on: ['includeResolved'],,"<tool_call>
+{""name"": ""getTaskRevisionHistory"", ""arguments"": {""taskId"": ""a0313cf9-71d0-537b-b35b-733b2a154fe8"", ""includeResolved"": false}}
+</tool_call>","<tool_call>
+{""name"": ""getTaskRevisionHistory"", ""arguments"": {""taskId"": ""a0313cf9-71d0-537b-b35b-733b2a154fe8"", ""includeResolved"": true}}
+</tool_call>"
+test_mt_003__grounded,multiturn_read_then_act,grounded_answer,True,True,,,"Task 'Task Integrasi Warehouse Produksi Inti M4' yang sedang dalam status ready_for_review memiliki detail sebagai berikut:
+
+- **Rounds Summary**:
+  - **Round 2 (Version 2)**: 
+    - **Preview URL**: [https://test.internal.workloop.test/preview/mt-4](https://test.internal.workloop.test/preview/mt-4)
+    - **Summary Changelog**: Perbaikan modul tahap 2
+    - **Decision**: Pending
+    - **Decided By**: Stakeholder
+    - **Decided At**: 2026-07-24T04:45:00+07:00
+    - **Created At**: 2026-07-23T09:45:00+07:00
+    - **Checklist Items**:
+      - **Item 1**: Perbaiki alignment header responsif (resolved by stakeholder)
+      - **Item 2**: Validasi ulang angka total baris ekspor (resolved)
+
+Semua checklist items pada round ini telah diselesaikan dan didecide oleh stakeholder.",Task **Task Integrasi Warehouse Produksi Inti M4** (`a0313cf9-71d0-537b-b35b-733b2a154fe8`) berada di status `ready_for_review` pada `v2` (`https://test.internal.workloop.test/preview/mt-4`). Seluruh item revisi (2/2) pada round ini sudah berstatus resolved.

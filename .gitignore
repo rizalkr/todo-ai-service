@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Model weights, checkpoints, and bulky training artifacts
+outputs-phase-*/checkpoints/
+outputs-phase-*/lora_adapter/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.model

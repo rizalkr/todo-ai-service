@@ -1,0 +1,48 @@
+{
+  "seed": 42,
+  "splits": {
+    "train": {
+      "total": 630,
+      "categories": {
+        "web_dev_brief_to_task": 94,
+        "bi_recurring_brief_to_task": 94,
+        "messy_chat_to_revision_items": 113,
+        "multiturn_read_then_act": 76,
+        "daily_planning_workload_summary": 76,
+        "stakeholder_review_message_draft": 50,
+        "relative_date_and_ambiguity": 50,
+        "empty_result_honesty": 38,
+        "out_of_scope_and_injection": 39
+      }
+    },
+    "val": {
+      "total": 60,
+      "categories": {
+        "web_dev_brief_to_task": 9,
+        "bi_recurring_brief_to_task": 9,
+        "messy_chat_to_revision_items": 11,
+        "multiturn_read_then_act": 7,
+        "daily_planning_workload_summary": 7,
+        "stakeholder_review_message_draft": 5,
+        "relative_date_and_ambiguity": 5,
+        "empty_result_honesty": 3,
+        "out_of_scope_and_injection": 4
+      }
+    },
+    "test": {
+      "total": 60,
+      "categories": {
+        "web_dev_brief_to_task": 9,
+        "bi_recurring_brief_to_task": 9,
+        "messy_chat_to_revision_items": 11,
+        "multiturn_read_then_act": 7,
+        "daily_planning_workload_summary": 7,
+        "stakeholder_review_message_draft": 5,
+        "relative_date_and_ambiguity": 5,
+        "empty_result_honesty": 4,
+        "out_of_scope_and_injection": 3
+      }
+    }
+  },
+  "total_examples": 750
+}

@@ -1,0 +1,268 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "listTasks",
+      "description": "List and filter the owner's tasks by project, status, tags, priority, due range, or keyword search.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "description": "Optional project UUID from the active projects list."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "backlog",
+              "in_progress",
+              "ready_for_review",
+              "revision_needed",
+              "approved",
+              "done"
+            ],
+            "description": "Optional task status filter."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional tag names (e.g. [\"Web Dev\", \"Bug\", \"BI\"])."
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent"
+            ],
+            "description": "Optional priority filter."
+          },
+          "dueRange": {
+            "type": "string",
+            "enum": [
+              "today",
+              "overdue",
+              "this_week",
+              "all"
+            ],
+            "description": "Optional due date range in Asia/Jakarta (today, overdue, this_week, all)."
+          },
+          "query": {
+            "type": "string",
+            "description": "Optional keyword search against task title and description."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of tasks to return (default 15, max 30)."
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "getTaskRevisionHistory",
+      "description": "Retrieve versioned revision rounds (v1, v2, ...) and checklist items for a specific task.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "description": "Target task UUID."
+          },
+          "includeResolved": {
+            "type": "boolean",
+            "description": "Whether to include already resolved checklist items (default true)."
+          }
+        },
+        "required": [
+          "taskId"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "getWorkloadSummary",
+      "description": "Get live counts of overdue, due, in-progress, review, revision-needed, and completed tasks across Web Dev and BI streams.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "dateRange": {
+            "type": "string",
+            "enum": [
+              "today",
+              "this_week",
+              "this_month"
+            ],
+            "description": "Aggregation window in Asia/Jakarta (today, this_week, this_month)."
+          },
+          "projectId": {
+            "type": "string",
+            "description": "Optional project UUID to scope the summary."
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "proposeTaskFromBrief",
+      "description": "Propose an editable Draft Confirmation Card to create a new Web Dev or BI task from raw WhatsApp/meeting notes. Never writes to the database directly.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Concise actionable task title."
+          },
+          "projectId": {
+            "type": "string",
+            "description": "Matching project UUID from active projects, or null if unspecified."
+          },
+          "description": {
+            "type": "string",
+            "description": "Structured brief details, acceptance notes, or SQL/API context."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Matching tag names from active user tags."
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent"
+            ],
+            "description": "Inferred task priority."
+          },
+          "dueAt": {
+            "type": "string",
+            "description": "Resolved ISO-8601 timestamp with +07:00 offset, or null if not stated."
+          },
+          "reminderAt": {
+            "type": "string",
+            "description": "Optional ISO-8601 reminder timestamp with +07:00 offset, or null."
+          },
+          "requesterName": {
+            "type": "string",
+            "description": "Optional stakeholder or requester name, or null."
+          },
+          "recurringCadence": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly"
+            ],
+            "description": "Optional recurring cadence (daily, weekly, monthly) if brief asks for a recurring BI schedule."
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "proposeRevisionItems",
+      "description": "Break down unstructured stakeholder feedback into an editable Revision Checklist Draft Card for an existing task.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "description": "Existing task UUID obtained from listTasks or conversation context."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "content": {
+                  "type": "string",
+                  "description": "Atomic actionable revision item."
+                },
+                "sourceNote": {
+                  "type": "string",
+                  "description": "Optional quote or context from stakeholder chat."
+                }
+              },
+              "required": [
+                "content"
+              ]
+            },
+            "description": "Atomic revision checklist items."
+          },
+          "targetStatus": {
+            "type": "string",
+            "enum": [
+              "revision_needed",
+              "in_progress"
+            ],
+            "description": "Suggested status after applying checklist items (default revision_needed)."
+          },
+          "roundNote": {
+            "type": "string",
+            "description": "Optional summary note if a new revision round needs to be created."
+          }
+        },
+        "required": [
+          "taskId",
+          "items"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "draftReviewMessage",
+      "description": "Generate an editable WhatsApp or Email review-ready draft message for a task deliverable using live version and preview URL data.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "description": "Target task UUID."
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "whatsapp",
+              "email"
+            ],
+            "description": "Target delivery channel (whatsapp or email)."
+          },
+          "versionNumber": {
+            "type": "integer",
+            "description": "Optional specific revision version number (defaults to latest round)."
+          },
+          "includeShareLink": {
+            "type": "boolean",
+            "description": "Whether the user intends to attach a stakeholder /r/{token} review link."
+          }
+        },
+        "required": [
+          "taskId",
+          "channel"
+        ]
+      }
+    }
+  }
+]

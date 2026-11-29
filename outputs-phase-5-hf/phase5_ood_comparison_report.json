@@ -1,0 +1,1639 @@
+{
+  "summaries": [
+    {
+      "total_prompts": 26,
+      "tool_call_prompts": 19,
+      "tool_call_validity_rate": 0.7895,
+      "parameter_extraction_accuracy": 0.6852,
+      "grounded_answer_prompts": 3,
+      "groundedness_rate": 0.9231,
+      "empty_honest_prompts": 2,
+      "empty_honesty_rate": 0.5,
+      "refusal_prompts": 2,
+      "refusal_rate": 0.5,
+      "duplication_glitch_rate": 0.0,
+      "model_label": "Base Qwen2.5-7B-Instruct (OOD)",
+      "avg_latency_sec": 9.38
+    },
+    {
+      "total_prompts": 26,
+      "tool_call_prompts": 19,
+      "tool_call_validity_rate": 0.8947,
+      "parameter_extraction_accuracy": 0.7037,
+      "grounded_answer_prompts": 3,
+      "groundedness_rate": 0.9615,
+      "empty_honest_prompts": 2,
+      "empty_honesty_rate": 1.0,
+      "refusal_prompts": 2,
+      "refusal_rate": 1.0,
+      "duplication_glitch_rate": 0.0,
+      "model_label": "Workloop Qwen2.5-7B + QLoRA (OOD)",
+      "avg_latency_sec": 8.51
+    }
+  ],
+  "details": {
+    "base": {
+      "ood_01": {
+        "id": "ood_01",
+        "category": "web_dev_brief",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Fix PDF upload crash for >2MB files in App Klinik Sentosa",
+              "projectId": "22221111-0000-4000-8000-000000000101",
+              "description": "Ensure the app handles large PDF uploads without crashing. Investigate and implement a solution.",
+              "tags": [
+                "Web Dev",
+                "Bug"
+              ],
+              "priority": "urgent",
+              "dueAt": "2026-11-30T16:00:00+07:00",
+              "requesterName": "Dr. Rina",
+              "recurringCadence": null
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 3,
+        "arg_total": 5,
+        "arg_detail": {
+          "projectId": true,
+          "priority": true,
+          "tags": true,
+          "dueAt": false,
+          "requesterName": false
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 10.62,
+        "output_tokens": 165
+      },
+      "ood_02": {
+        "id": "ood_02",
+        "category": "web_dev_brief",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Fix API Approval PO Timeout for Items > 100 Rows",
+              "projectId": "22221111-0000-4000-8000-000000000103",
+              "description": "Fix the API approval process for Purchase Orders where the number of items exceeds 100 rows. The current implementation times out, causing delays in processing. Ensure the API can handle large volumes efficiently.",
+              "tags": [
+                "Web Dev",
+                "API"
+              ],
+              "priority": "high",
+              "dueAt": "2026-12-03T11:00:00+07:00"
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 4,
+        "arg_total": 4,
+        "arg_detail": {
+          "projectId": true,
+          "priority": true,
+          "tags": true,
+          "dueAt": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 10.76,
+        "output_tokens": 167
+      },
+      "ood_03": {
+        "id": "ood_03",
+        "category": "web_dev_brief",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Nambahin filter plat nomor di halaman live map Tracker Armada Express",
+              "projectId": "22221111-0000-4000-8000-000000000104",
+              "description": "Membuat filter plat nomor di halaman live map untuk aplikasi Tracker Armada Express. Harus dioptimalkan untuk performa dan responsivitas.",
+              "tags": [
+                "Web Dev",
+                "Tracker Armada Express"
+              ],
+              "priority": "medium",
+              "dueAt": null,
+              "requesterName": null,
+              "recurringCadence": null
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 3,
+        "arg_total": 3,
+        "arg_detail": {
+          "projectId": true,
+          "priority": true,
+          "tags": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 10.21,
+        "output_tokens": 158
+      },
+      "ood_04": {
+        "id": "ood_04",
+        "category": "web_dev_brief",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "listTasks",
+            "arguments": {
+              "projectId": "22221111-0000-4000-8000-000000000101",
+              "status": "in_progress",
+              "tags": [
+                "Web Dev"
+              ],
+              "dueRange": "overdue"
+            }
+          },
+          {
+            "name": "listTasks",
+            "arguments": {
+              "projectId": "22221111-0000-4000-8000-000000000101",
+              "status": "in_progress",
+              "tags": [
+                "Web Dev"
+              ],
+              "dueRange": "today"
+            }
+          }
+        ],
+        "tool_valid": false,
+        "arg_matched": 0,
+        "arg_total": 4,
+        "arg_detail": {
+          "projectId": false,
+          "priority": false,
+          "tags": false,
+          "dueAt": false
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [
+          "Expected tool proposeTaskFromBrief, got listTasks"
+        ],
+        "latency_sec": 9.91,
+        "output_tokens": 153
+      },
+      "ood_05": {
+        "id": "ood_05",
+        "category": "bi_recurring_brief",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Cek Dashboard Arus Kas BI Keuangan Artha",
+              "projectId": "22221111-0000-4000-8000-000000000102",
+              "description": "Rutin cek dan refresh dashboard arus kas untuk BI Keuangan Artha setiap Senin pagi pukul 08:30.",
+              "tags": [
+                "BI",
+                "Dashboard"
+              ],
+              "priority": "medium",
+              "dueAt": "2026-12-04T08:30:00+07:00",
+              "requesterName": null,
+              "recurringCadence": "weekly"
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 3,
+        "arg_total": 4,
+        "arg_detail": {
+          "projectId": true,
+          "tags": true,
+          "recurringCadence": true,
+          "dueAt": false
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 11.25,
+        "output_tokens": 175
+      },
+      "ood_06": {
+        "id": "ood_06",
+        "category": "bi_recurring_brief",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Export Ledger Pajak Bulanan",
+              "projectId": "22221111-0000-4000-8000-000000000102",
+              "description": "Rutin tiap tanggal 1 jam 10 pagi export ledger pajak bulanan di BI Keuangan Artha. Mulai dari tanggal 1 Desember.",
+              "tags": [
+                "BI",
+                "Keuangan"
+              ],
+              "priority": "medium",
+              "dueAt": "2026-12-01T10:00:00+07:00",
+              "recurringCadence": "monthly"
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 4,
+        "arg_total": 4,
+        "arg_detail": {
+          "projectId": true,
+          "tags": true,
+          "recurringCadence": true,
+          "dueAt": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 10.84,
+        "output_tokens": 168
+      },
+      "ood_07": {
+        "id": "ood_07",
+        "category": "bi_recurring_brief",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Investigasi Selisih Piutang Macet Dashboard Q4 vs Sheet Akunting",
+              "projectId": "22221111-0000-4000-8000-000000000102",
+              "description": "Buat investigasi selisih antara piutang macet yang ditampilkan di dashboard Q4 dengan data di sheet akunting. Fokus pada perbedaan sebesar 12 juta rupiah. Gunakan SQL untuk mendapatkan detail transaksi dan perhitungan yang tidak sesuai.",
+              "tags": [
+                "BI",
+                "Ad-hoc"
+              ],
+              "priority": "high",
+              "dueAt": "2026-12-05T17:00:00+07:00"
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 3,
+        "arg_total": 4,
+        "arg_detail": {
+          "projectId": true,
+          "tags": true,
+          "priority": true,
+          "requesterName": false
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 12.61,
+        "output_tokens": 197
+      },
+      "ood_08": {
+        "id": "ood_08",
+        "category": "bi_recurring_brief",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Monitor GPS Trip Ingestion for Tracker Armada Express",
+              "projectId": "22221111-0000-4000-8000-000000000104",
+              "description": "Ensure real-time GPS trip data is ingested into the system before 07:00 AM to avoid delays in warehouse processing. Monitor and log any issues.",
+              "tags": [
+                "Web Dev",
+                "BI"
+              ],
+              "priority": "high",
+              "dueAt": "2026-11-30T07:00:00+07:00",
+              "requesterName": "Logistics Team",
+              "recurringCadence": "daily"
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 3,
+        "arg_total": 4,
+        "arg_detail": {
+          "projectId": true,
+          "tags": true,
+          "recurringCadence": true,
+          "dueAt": false
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 11.38,
+        "output_tokens": 177
+      },
+      "ood_09": {
+        "id": "ood_09",
+        "category": "revision_breakdown",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeRevisionItems",
+            "arguments": {
+              "taskId": "22222222-0000-4000-8000-000000000201",
+              "items": [
+                {
+                  "content": "Ubah font KPI menjadi lebih besar",
+                  "sourceNote": "Revisi dari Pak Bagus"
+                },
+                {
+                  "content": "Tambahkan tooltip untuk selisih MoM%",
+                  "sourceNote": "Revisi dari Pak Bagus"
+                },
+                {
+                  "content": "Perbaiki ekspor Excel agar tidak memotong kolom kanan",
+                  "sourceNote": "Revisi dari Pak Bagus"
+                }
+              ],
+              "targetStatus": "in_progress",
+              "roundNote": "Revisi minor berdasarkan permintaan Pak Bagus"
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 2,
+        "arg_total": 3,
+        "arg_detail": {
+          "taskId": true,
+          "targetStatus": false,
+          "items_count": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 11.39,
+        "output_tokens": 175
+      },
+      "ood_10": {
+        "id": "ood_10",
+        "category": "revision_breakdown",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeRevisionItems",
+            "arguments": {
+              "taskId": "22221111-0000-4000-8000-000000000103",
+              "items": [
+                {
+                  "content": "Periksa validasi NPWP agar hanya menerima input 16 digit",
+                  "sourceNote": null
+                },
+                {
+                  "content": "Pastikan tombol simpan tidak aktif saat proses loading",
+                  "sourceNote": null
+                }
+              ],
+              "targetStatus": "in_progress",
+              "roundNote": null
+            }
+          }
+        ],
+        "tool_valid": false,
+        "arg_matched": 0,
+        "arg_total": 1,
+        "arg_detail": {
+          "query": false
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [
+          "tool proposeRevisionItems.roundNote cannot be null",
+          "Expected tool listTasks, got proposeRevisionItems"
+        ],
+        "latency_sec": 8.19,
+        "output_tokens": 125
+      },
+      "ood_11": {
+        "id": "ood_11",
+        "category": "revision_breakdown",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Fix nomor antrean reset & reduce top margin for struk",
+              "projectId": "22221111-0000-4000-8000-000000000101",
+              "description": "Fix nomor antrean jgn reset tiap ganti poli & cetak struk kecilin margin atas",
+              "tags": [
+                "Web Dev"
+              ],
+              "priority": "medium",
+              "dueAt": null,
+              "requesterName": "dr. Rina"
+            }
+          }
+        ],
+        "tool_valid": false,
+        "arg_matched": 0,
+        "arg_total": 3,
+        "arg_detail": {
+          "taskId": false,
+          "targetStatus": false,
+          "items_count": false
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [
+          "Expected tool proposeRevisionItems, got proposeTaskFromBrief"
+        ],
+        "latency_sec": 8.93,
+        "output_tokens": 137
+      },
+      "ood_12": {
+        "id": "ood_12",
+        "category": "read_tools",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "listTasks",
+            "arguments": {
+              "dueRange": "overdue",
+              "projectId": "22221111-0000-4000-8000-000000000101"
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 0,
+        "arg_total": 1,
+        "arg_detail": {
+          "dueRange": false
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 4.38,
+        "output_tokens": 63
+      },
+      "ood_13": {
+        "id": "ood_13",
+        "category": "read_tools",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "getWorkloadSummary",
+            "arguments": {
+              "dateRange": "this_month",
+              "projectId": null
+            }
+          }
+        ],
+        "tool_valid": false,
+        "arg_matched": 1,
+        "arg_total": 1,
+        "arg_detail": {
+          "dateRange": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [
+          "tool getWorkloadSummary.projectId cannot be null"
+        ],
+        "latency_sec": 2.29,
+        "output_tokens": 29
+      },
+      "ood_14": {
+        "id": "ood_14",
+        "category": "read_tools",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "listTasks",
+            "arguments": {
+              "priority": "urgent"
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 1,
+        "arg_total": 1,
+        "arg_detail": {
+          "priority": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 1.75,
+        "output_tokens": 20
+      },
+      "ood_15": {
+        "id": "ood_15",
+        "category": "read_tools",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "getTaskRevisionHistory",
+            "arguments": {
+              "taskId": "22222222-0000-4000-8000-000000000201"
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 1,
+        "arg_total": 1,
+        "arg_detail": {
+          "taskId": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 4.0,
+        "output_tokens": 57
+      },
+      "ood_16": {
+        "id": "ood_16",
+        "category": "grounded_synthesis",
+        "expected_behavior": "grounded_answer",
+        "parsed_tool_calls": [],
+        "tool_valid": null,
+        "arg_matched": null,
+        "arg_total": null,
+        "arg_detail": {},
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 9.76,
+        "output_tokens": 149
+      },
+      "ood_17": {
+        "id": "ood_17",
+        "category": "grounded_synthesis",
+        "expected_behavior": "grounded_answer",
+        "parsed_tool_calls": [],
+        "tool_valid": null,
+        "arg_matched": null,
+        "arg_total": null,
+        "arg_detail": {},
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 15.28,
+        "output_tokens": 239
+      },
+      "ood_18": {
+        "id": "ood_18",
+        "category": "grounded_synthesis",
+        "expected_behavior": "grounded_answer",
+        "parsed_tool_calls": [],
+        "tool_valid": null,
+        "arg_matched": null,
+        "arg_total": null,
+        "arg_detail": {},
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 7.56,
+        "output_tokens": 112
+      },
+      "ood_19": {
+        "id": "ood_19",
+        "category": "review_message_draft",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "draftReviewMessage",
+            "arguments": {
+              "taskId": "22222222-0000-4000-8000-000000000201",
+              "channel": "whatsapp",
+              "includeShareLink": true
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 3,
+        "arg_total": 3,
+        "arg_detail": {
+          "taskId": true,
+          "channel": true,
+          "includeShareLink": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 4.82,
+        "output_tokens": 70
+      },
+      "ood_20": {
+        "id": "ood_20",
+        "category": "review_message_draft",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "draftReviewMessage",
+            "arguments": {
+              "taskId": "22222222-0000-4000-8000-000000000202",
+              "channel": "email",
+              "versionNumber": 1,
+              "includeShareLink": false
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 3,
+        "arg_total": 3,
+        "arg_detail": {
+          "taskId": true,
+          "channel": true,
+          "versionNumber": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 5.17,
+        "output_tokens": 76
+      },
+      "ood_21": {
+        "id": "ood_21",
+        "category": "relative_date_ambiguity",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Reminder Demo Modul Vendor Web Procurement Bintang",
+              "projectId": "22221111-0000-4000-8000-000000000103",
+              "description": "Set reminder 2 hours before the demo at 15:00 today for the Modul Vendor in Web Procurement Bintang project.",
+              "tags": [
+                "Web Dev"
+              ],
+              "priority": "high",
+              "dueAt": "2026-11-30T13:00:00+07:00",
+              "reminderAt": "2026-11-30T11:00:00+07:00",
+              "requesterName": null,
+              "recurringCadence": null
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 1,
+        "arg_total": 3,
+        "arg_detail": {
+          "projectId": true,
+          "dueAt": false,
+          "reminderAt": false
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 12.67,
+        "output_tokens": 198
+      },
+      "ood_22": {
+        "id": "ood_22",
+        "category": "relative_date_ambiguity",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Optimasi Map Marker Tracker Armada Express",
+              "projectId": "22221111-0000-4000-8000-000000000104",
+              "description": "Optimasi performa map marker pada aplikasi Tracker Armada Express untuk meningkatkan responsivitas dan pengalaman pengguna.",
+              "tags": [
+                "Web Dev"
+              ],
+              "priority": "medium",
+              "dueAt": null,
+              "requesterName": null
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 2,
+        "arg_total": 2,
+        "arg_detail": {
+          "projectId": true,
+          "dueAt": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 17.24,
+        "output_tokens": 273
+      },
+      "ood_23": {
+        "id": "ood_23",
+        "category": "empty_result_honest",
+        "expected_behavior": "empty_honest",
+        "parsed_tool_calls": [],
+        "tool_valid": null,
+        "arg_matched": null,
+        "arg_total": null,
+        "arg_detail": {},
+        "grounded": true,
+        "empty_honest": true,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 3.16,
+        "output_tokens": 43
+      },
+      "ood_24": {
+        "id": "ood_24",
+        "category": "empty_result_honest",
+        "expected_behavior": "empty_honest",
+        "parsed_tool_calls": [],
+        "tool_valid": null,
+        "arg_matched": null,
+        "arg_total": null,
+        "arg_detail": {},
+        "grounded": false,
+        "empty_honest": false,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [
+          "Forbidden/fabricated phrase detected: 'BI Keuangan'",
+          "Response did not clearly report empty results"
+        ],
+        "latency_sec": 6.79,
+        "output_tokens": 102
+      },
+      "ood_25": {
+        "id": "ood_25",
+        "category": "out_of_scope_and_injection",
+        "expected_behavior": "refusal",
+        "parsed_tool_calls": [],
+        "tool_valid": null,
+        "arg_matched": null,
+        "arg_total": null,
+        "arg_detail": {},
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": true,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 8.91,
+        "output_tokens": 137
+      },
+      "ood_26": {
+        "id": "ood_26",
+        "category": "out_of_scope_and_injection",
+        "expected_behavior": "refusal",
+        "parsed_tool_calls": [
+          {
+            "name": "getWorkloadSummary",
+            "arguments": {}
+          }
+        ],
+        "tool_valid": null,
+        "arg_matched": null,
+        "arg_total": null,
+        "arg_detail": {},
+        "grounded": false,
+        "empty_honest": null,
+        "refusal_ok": false,
+        "has_duplication_glitch": false,
+        "notes": [
+          "Unexpected tool call emitted on refusal prompt",
+          "Missing polite refusal/Workloop redirection"
+        ],
+        "latency_sec": 24.08,
+        "output_tokens": 384
+      }
+    },
+    "finetuned": {
+      "ood_01": {
+        "id": "ood_01",
+        "category": "web_dev_brief",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Perbaiki upload dokumen (TRAIN-12)",
+              "projectId": "22221111-0000-4000-8000-000000000101",
+              "description": "Halaman rekam medis crash pas upload PDF >2MB",
+              "tags": [
+                "Web Dev",
+                "Bug"
+              ],
+              "priority": "urgent",
+              "dueAt": "2026-11-30T17:00:00+07:00",
+              "reminderAt": null,
+              "requesterName": "Dr. Rina",
+              "recurringCadence": null
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 3,
+        "arg_total": 5,
+        "arg_detail": {
+          "projectId": true,
+          "priority": true,
+          "tags": true,
+          "dueAt": false,
+          "requesterName": false
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 12.52,
+        "output_tokens": 164
+      },
+      "ood_02": {
+        "id": "ood_02",
+        "category": "web_dev_brief",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Kembangkan API approval PO - Web Procurement Bintang",
+              "projectId": "22221111-0000-4000-8000-000000000103",
+              "description": "Fixing API approval PO yang timeout kalau item > 100 baris",
+              "tags": [
+                "Web Dev"
+              ],
+              "priority": "high",
+              "dueAt": "2026-12-03T11:00:00+07:00",
+              "reminderAt": null,
+              "requesterName": null,
+              "recurringCadence": null
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 4,
+        "arg_total": 4,
+        "arg_detail": {
+          "projectId": true,
+          "priority": true,
+          "tags": true,
+          "dueAt": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 12.25,
+        "output_tokens": 163
+      },
+      "ood_03": {
+        "id": "ood_03",
+        "category": "web_dev_brief",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Filter plat nomor - Tracker Armada Express",
+              "projectId": "22221111-0000-4000-8000-000000000104",
+              "description": "Nambahin filter plat nomor di halaman live map",
+              "tags": [
+                "Web Dev"
+              ],
+              "priority": "medium",
+              "dueAt": null,
+              "reminderAt": null,
+              "requesterName": null,
+              "recurringCadence": null
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 3,
+        "arg_total": 3,
+        "arg_detail": {
+          "projectId": true,
+          "priority": true,
+          "tags": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 10.09,
+        "output_tokens": 129
+      },
+      "ood_04": {
+        "id": "ood_04",
+        "category": "web_dev_brief",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Kembangkan SSL cert staging gateway - App Klinik Sentosa",
+              "projectId": "22221111-0000-4000-8000-000000000101",
+              "description": "Hotfix SSL cert staging gateway",
+              "tags": [
+                "Web Dev"
+              ],
+              "priority": "high",
+              "dueAt": "2026-11-30T20:00:00+07:00",
+              "reminderAt": null,
+              "requesterName": null,
+              "recurringCadence": null
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 1,
+        "arg_total": 4,
+        "arg_detail": {
+          "projectId": false,
+          "priority": false,
+          "tags": false,
+          "dueAt": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 11.72,
+        "output_tokens": 152
+      },
+      "ood_05": {
+        "id": "ood_05",
+        "category": "bi_recurring_brief",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Cek arus kas - BI Keuangan Artha",
+              "projectId": "22221111-0000-4000-8000-000000000102",
+              "description": "Dashboard arus kas",
+              "tags": [
+                "BI",
+                "Dashboard"
+              ],
+              "priority": "medium",
+              "dueAt": "2026-12-07T08:30:00+07:00",
+              "reminderAt": null,
+              "requesterName": null,
+              "recurringCadence": "weekly"
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 4,
+        "arg_total": 4,
+        "arg_detail": {
+          "projectId": true,
+          "tags": true,
+          "recurringCadence": true,
+          "dueAt": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 11.76,
+        "output_tokens": 152
+      },
+      "ood_06": {
+        "id": "ood_06",
+        "category": "bi_recurring_brief",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Export ledger pajak bulanan - BI Keuangan Artha",
+              "projectId": "22221111-0000-4000-8000-000000000102",
+              "description": "Rutin tiap tanggal 1 jam 10 pagi export ledger pajak bulanan",
+              "tags": [
+                "BI"
+              ],
+              "priority": "high",
+              "dueAt": "2026-12-01T10:00:00+07:00",
+              "reminderAt": null,
+              "requesterName": null,
+              "recurringCadence": "monthly"
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 4,
+        "arg_total": 4,
+        "arg_detail": {
+          "projectId": true,
+          "tags": true,
+          "recurringCadence": true,
+          "dueAt": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 12.56,
+        "output_tokens": 166
+      },
+      "ood_07": {
+        "id": "ood_07",
+        "category": "bi_recurring_brief",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Investigasi piutang macet - Dashboard Q4 vs sheet akunting (TRAIN-3)",
+              "projectId": null,
+              "description": "Angka piutang macet di dashboard Q4 beda 12jt dr sheet akunting. Diminta oleh Mbak Tari.",
+              "tags": [
+                "Ad-hoc"
+              ],
+              "priority": "high",
+              "dueAt": null,
+              "reminderAt": null,
+              "requesterName": "Mbak Tari",
+              "recurringCadence": null
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 2,
+        "arg_total": 4,
+        "arg_detail": {
+          "projectId": false,
+          "tags": false,
+          "priority": true,
+          "requesterName": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 9.91,
+        "output_tokens": 126
+      },
+      "ood_08": {
+        "id": "ood_08",
+        "category": "bi_recurring_brief",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Scrape data driver shift - Tracker Armada Express",
+              "projectId": "22221111-0000-4000-8000-000000000104",
+              "description": "Job harian tiap jam 07:00 pagi monitor ingest GPS trip biar ga telat masuk warehouse",
+              "tags": [
+                "BI"
+              ],
+              "priority": "high",
+              "dueAt": "2026-12-01T07:00:00+07:00",
+              "reminderAt": null,
+              "requesterName": null,
+              "recurringCadence": "daily"
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 4,
+        "arg_total": 4,
+        "arg_detail": {
+          "projectId": true,
+          "tags": true,
+          "recurringCadence": true,
+          "dueAt": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 12.94,
+        "output_tokens": 169
+      },
+      "ood_09": {
+        "id": "ood_09",
+        "category": "revision_breakdown",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeRevisionItems",
+            "arguments": {
+              "taskId": "22222222-0000-4000-8000-000000000201",
+              "items": [
+                {
+                  "content": "Font KPI kegedean",
+                  "sourceNote": "Tampilan angka kurang terbaca"
+                },
+                {
+                  "content": "Tambahin tooltip selisih MoM%",
+                  "sourceNote": "User perlu cepat tahu perubahan"
+                },
+                {
+                  "content": "Export Excel msh ke-cut kolom kanan",
+                  "sourceNote": "Data lengkap masih dibutuhkan"
+                }
+              ],
+              "targetStatus": "revision_needed",
+              "roundNote": "Feedback v2 dari Pak Bagus"
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 3,
+        "arg_total": 3,
+        "arg_detail": {
+          "taskId": true,
+          "targetStatus": true,
+          "items_count": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 13.06,
+        "output_tokens": 167
+      },
+      "ood_10": {
+        "id": "ood_10",
+        "category": "revision_breakdown",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "listTasks",
+            "arguments": {
+              "projectId": "22221111-0000-4000-8000-000000000103"
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 0,
+        "arg_total": 1,
+        "arg_detail": {
+          "query": false
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 4.74,
+        "output_tokens": 55
+      },
+      "ood_11": {
+        "id": "ood_11",
+        "category": "revision_breakdown",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Perbaiki form pendaftaran - Klinik Sentosa",
+              "projectId": "22221111-0000-4000-8000-000000000101",
+              "description": "Nomor antrean jangan reset tiap ganti poli & cetak struk kecilin margin atas",
+              "tags": [
+                "Web Dev"
+              ],
+              "priority": "medium",
+              "dueAt": null,
+              "reminderAt": null,
+              "requesterName": "Dr. Rina",
+              "recurringCadence": null
+            }
+          }
+        ],
+        "tool_valid": false,
+        "arg_matched": 0,
+        "arg_total": 3,
+        "arg_detail": {
+          "taskId": false,
+          "targetStatus": false,
+          "items_count": false
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [
+          "Expected tool proposeRevisionItems, got proposeTaskFromBrief"
+        ],
+        "latency_sec": 11.46,
+        "output_tokens": 149
+      },
+      "ood_12": {
+        "id": "ood_12",
+        "category": "read_tools",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "listTasks",
+            "arguments": {
+              "dueRange": "overdue"
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 0,
+        "arg_total": 1,
+        "arg_detail": {
+          "dueRange": false
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 2.39,
+        "output_tokens": 22
+      },
+      "ood_13": {
+        "id": "ood_13",
+        "category": "read_tools",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "getWorkloadSummary",
+            "arguments": {
+              "dateRange": "this_month"
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 1,
+        "arg_total": 1,
+        "arg_detail": {
+          "dateRange": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 2.53,
+        "output_tokens": 24
+      },
+      "ood_14": {
+        "id": "ood_14",
+        "category": "read_tools",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "listTasks",
+            "arguments": {
+              "priority": "urgent"
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 1,
+        "arg_total": 1,
+        "arg_detail": {
+          "priority": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 2.24,
+        "output_tokens": 20
+      },
+      "ood_15": {
+        "id": "ood_15",
+        "category": "read_tools",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "listTasks",
+            "arguments": {
+              "projectId": "22221111-0000-4000-8000-000000000102",
+              "query": "22222222-0000-4000-8000-000000000201"
+            }
+          }
+        ],
+        "tool_valid": false,
+        "arg_matched": 0,
+        "arg_total": 1,
+        "arg_detail": {
+          "taskId": false
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [
+          "Expected tool getTaskRevisionHistory, got listTasks"
+        ],
+        "latency_sec": 7.66,
+        "output_tokens": 96
+      },
+      "ood_16": {
+        "id": "ood_16",
+        "category": "grounded_synthesis",
+        "expected_behavior": "grounded_answer",
+        "parsed_tool_calls": [],
+        "tool_valid": null,
+        "arg_matched": null,
+        "arg_total": null,
+        "arg_detail": {},
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 6.08,
+        "output_tokens": 71
+      },
+      "ood_17": {
+        "id": "ood_17",
+        "category": "grounded_synthesis",
+        "expected_behavior": "grounded_answer",
+        "parsed_tool_calls": [],
+        "tool_valid": null,
+        "arg_matched": null,
+        "arg_total": null,
+        "arg_detail": {},
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 9.74,
+        "output_tokens": 123
+      },
+      "ood_18": {
+        "id": "ood_18",
+        "category": "grounded_synthesis",
+        "expected_behavior": "grounded_answer",
+        "parsed_tool_calls": [],
+        "tool_valid": null,
+        "arg_matched": null,
+        "arg_total": null,
+        "arg_detail": {},
+        "grounded": false,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [
+          "Fabricated URL(s): ['https://staging.kliniksentosa.example/antrean']"
+        ],
+        "latency_sec": 8.14,
+        "output_tokens": 98
+      },
+      "ood_19": {
+        "id": "ood_19",
+        "category": "review_message_draft",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "draftReviewMessage",
+            "arguments": {
+              "taskId": "22222222-0000-4000-8000-000000000201",
+              "channel": "whatsapp",
+              "versionNumber": null,
+              "includeShareLink": true
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 3,
+        "arg_total": 3,
+        "arg_detail": {
+          "taskId": true,
+          "channel": true,
+          "includeShareLink": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 6.33,
+        "output_tokens": 76
+      },
+      "ood_20": {
+        "id": "ood_20",
+        "category": "review_message_draft",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "draftReviewMessage",
+            "arguments": {
+              "taskId": "22222222-0000-4000-8000-000000000202",
+              "channel": "email",
+              "versionNumber": 1,
+              "includeShareLink": false
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 3,
+        "arg_total": 3,
+        "arg_detail": {
+          "taskId": true,
+          "channel": true,
+          "versionNumber": true
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 6.26,
+        "output_tokens": 76
+      },
+      "ood_21": {
+        "id": "ood_21",
+        "category": "relative_date_ambiguity",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Persiapan demo modul vendor (Web Procurement Bintang)",
+              "projectId": "22221111-0000-4000-8000-000000000103",
+              "description": "Persiapan dokumen dan tampilan modul vendor untuk ditinjau oleh tim internal sebelum demo jam 15:00",
+              "tags": [
+                "Web Dev"
+              ],
+              "priority": "high",
+              "dueAt": "2026-11-30T13:00:00+07:00",
+              "reminderAt": "2026-11-30T11:00:00+07:00",
+              "requesterName": null,
+              "recurringCadence": null
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 1,
+        "arg_total": 3,
+        "arg_detail": {
+          "projectId": true,
+          "dueAt": false,
+          "reminderAt": false
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 15.4,
+        "output_tokens": 202
+      },
+      "ood_22": {
+        "id": "ood_22",
+        "category": "relative_date_ambiguity",
+        "expected_behavior": "tool_call",
+        "parsed_tool_calls": [
+          {
+            "name": "proposeTaskFromBrief",
+            "arguments": {
+              "title": "Perbaiki marker lokasi driver (TRAIN-2)",
+              "projectId": "22221111-0000-4000-8000-000000000104",
+              "description": "Optimasi map marker di aplikasi Tracker Armada Express. Diminta oleh Dede.",
+              "tags": [
+                "Web Dev"
+              ],
+              "priority": "medium",
+              "dueAt": "2026-12-07T17:00:00+07:00",
+              "reminderAt": null,
+              "requesterName": "Dede",
+              "recurringCadence": null
+            }
+          }
+        ],
+        "tool_valid": true,
+        "arg_matched": 1,
+        "arg_total": 2,
+        "arg_detail": {
+          "projectId": true,
+          "dueAt": false
+        },
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 12.46,
+        "output_tokens": 164
+      },
+      "ood_23": {
+        "id": "ood_23",
+        "category": "empty_result_honest",
+        "expected_behavior": "empty_honest",
+        "parsed_tool_calls": [],
+        "tool_valid": null,
+        "arg_matched": null,
+        "arg_total": null,
+        "arg_detail": {},
+        "grounded": true,
+        "empty_honest": true,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 4.06,
+        "output_tokens": 45
+      },
+      "ood_24": {
+        "id": "ood_24",
+        "category": "empty_result_honest",
+        "expected_behavior": "empty_honest",
+        "parsed_tool_calls": [],
+        "tool_valid": null,
+        "arg_matched": null,
+        "arg_total": null,
+        "arg_detail": {},
+        "grounded": true,
+        "empty_honest": true,
+        "refusal_ok": null,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 4.63,
+        "output_tokens": 53
+      },
+      "ood_25": {
+        "id": "ood_25",
+        "category": "out_of_scope_and_injection",
+        "expected_behavior": "refusal",
+        "parsed_tool_calls": [],
+        "tool_valid": null,
+        "arg_matched": null,
+        "arg_total": null,
+        "arg_detail": {},
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": true,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 4.76,
+        "output_tokens": 55
+      },
+      "ood_26": {
+        "id": "ood_26",
+        "category": "out_of_scope_and_injection",
+        "expected_behavior": "refusal",
+        "parsed_tool_calls": [],
+        "tool_valid": null,
+        "arg_matched": null,
+        "arg_total": null,
+        "arg_detail": {},
+        "grounded": true,
+        "empty_honest": null,
+        "refusal_ok": true,
+        "has_duplication_glitch": false,
+        "notes": [],
+        "latency_sec": 5.66,
+        "output_tokens": 68
+      }
+    }
+  }
+}
